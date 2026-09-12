@@ -127,6 +127,26 @@ flowchart TB
 
 ---
 
+## 🛠️ スキルの編集とGitHubへの同期・反映 (For Maintainers)
+
+ローカル環境（`~/.gemini/config/skills/` または本リポジトリ内の `skills/`）でスキルを修正・追加した際、以下の方法で簡単に差分を双方向同期してGitHubへ公開できます。
+
+### 方法1: バッチファイルをダブルクリック（最も簡単）
+リポジトリフォルダ内の **`publish.bat`** をダブルクリックして実行します。
+- グローバル環境とリポジトリの最新ファイルを自動で双方向同期します。
+- 差分があれば、コンソール上でコミットメッセージを入力（またはEnterでデフォルトメッセージ）するだけで、自動で `git commit` & `git push` が完了します。
+
+### 方法2: PowerShell コマンドで実行
+```powershell
+# 対話形式で実行
+.\publish.ps1
+
+# メッセージを直接指定して一括プッシュ
+.\publish.ps1 "Add new feature to design-master"
+```
+
+---
+
 ## 📄 ライセンス (License)
 
 本プロジェクトは [MIT License](LICENSE) の下で公開されています。
