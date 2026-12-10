@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "polyfork": {
+      "url": "https://polyfork.dev/mcp"
+    }
+  }
+}
+

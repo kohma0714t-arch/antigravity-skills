@@ -472,13 +472,21 @@ The references/ directory has additional documentation:
 Repeating one more time the core loop here for emphasis:
 
 - Figure out what the skill is about
-- Draft or edit the skill
+- Draft or edit the skill (**Gate 1**: review draft via independent critical reviewer)
 - Run claude-with-access-to-the-skill on test prompts
 - With the user, evaluate the outputs:
   - Create benchmark.json and run `eval-viewer/generate_review.py` to help the user review them
   - Run quantitative evals
-- Repeat until you and the user are satisfied
+- Repeat until you and the user are satisfied (**Gate 2**: verify final evals, schema, and packaging readiness via independent critical reviewer)
 - Package the final skill and return it to the user.
+
+## Stage-Gate Critical Review & Refinement Loop
+
+At **Gate 1 (Drafting — New/Updated `SKILL.md` & Bundled Resources)** and **Gate 2 (Evaluation & Finalization)**, self-grading is prohibited. Always launch an independent reviewer via `invoke_subagent` (`TypeName: "research"`, `Role: "skill-creator Critical Reviewer"`) in a fresh context.
+
+- **Pass Criteria**: Total score **>= 85 / 100**, **0 Blocker defects**, and **>= 60%** on every rubric criterion.
+- **Refinement Loop**: Fix findings in `Blocker → Major → Minor` order and re-evaluate in a fresh reviewer context (**maximum 3 iterations per gate**). If `PASS` is not reached after 3 iterations, stop and escalate to the user with the score trajectory and unresolved items.
+- **Rubric, Prompt Template & Logging**: Follow [`references/critical-review-rubric.md`](references/critical-review-rubric.md) and record review outcomes in `docs/review-log.md` (or the skill workspace evaluation log).
 
 Please add steps to your TodoList, if you have such a thing, to make sure you don't forget. If you're in Cowork, please specifically put "Create evals JSON and run `eval-viewer/generate_review.py` so human can review test cases" in your TodoList to make sure it happens.
 

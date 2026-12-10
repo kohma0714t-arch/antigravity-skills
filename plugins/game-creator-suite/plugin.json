@@ -1,0 +1,11 @@
+{
+  "name": "game-creator-suite",
+  "displayName": "Game Creator Suite",
+  "description": "企画・ストーリー構築から2D/3Dアセット生成、Blenderモデリング、Godot/Web実装までを網羅するゲーム開発総合プラグイン。",
+  "suggestedPrompts": [
+    "Godotで新しい2Dゲームのプロトタイプを作りたい",
+    "ゲームのストーリーと仕様書を策定して",
+    "キャラクターのドット絵アニメーション素材を制作して"
+  ]
+}
+

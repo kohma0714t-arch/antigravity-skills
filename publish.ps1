@@ -1,4 +1,4 @@
-# Antigravity Skills Sync & Publish Script
+# Antigravity Skills & Custom Plugins Sync and Publish Script
 param (
     [string]$CommitMessage = ""
 )
@@ -11,34 +11,41 @@ Write-Host "==========================================" -ForegroundColor Cyan
 
 $CurrentDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoSkillsDir = Join-Path $CurrentDir "skills"
+$RepoPluginsDir = Join-Path $CurrentDir "plugins"
+
 $UserHome = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::UserProfile)
 $GlobalSkillsDir = Join-Path $UserHome ".gemini\config\skills"
+$GlobalPluginsDir = Join-Path $UserHome ".gemini\config\plugins"
+
+# Only sync self-maintained custom plugins (exclude marketplace plugins like notion, vercel-plugin)
+$CustomPlugins = @("app-dev-suite", "game-creator-suite", "webgame-creator-pack")
 
 Write-Host "`n[1/4] Checking directories..." -ForegroundColor Yellow
-Write-Host "  Repo Skills  : $RepoSkillsDir"
-Write-Host "  Global Skills: $GlobalSkillsDir"
+Write-Host "  Repo Skills   : $RepoSkillsDir"
+Write-Host "  Global Skills : $GlobalSkillsDir"
+Write-Host "  Repo Plugins  : $RepoPluginsDir"
+Write-Host "  Global Plugins: $GlobalPluginsDir"
 
-if (-not (Test-Path $GlobalSkillsDir)) {
-    New-Item -ItemType Directory -Force -Path $GlobalSkillsDir | Out-Null
+foreach ($dir in @($GlobalSkillsDir, $RepoSkillsDir, $GlobalPluginsDir, $RepoPluginsDir)) {
+    if (-not (Test-Path $dir)) {
+        New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    }
 }
-if (-not (Test-Path $RepoSkillsDir)) {
-    New-Item -ItemType Directory -Force -Path $RepoSkillsDir | Out-Null
-}
 
-# --- 双方向同期 (Pattern C: Bidirectional Sync based on LastWriteTime) ---
-Write-Host "`n[2/4] Syncing skills between Global and Repo (newer files take precedence)..." -ForegroundColor Yellow
-
-# Helper function to sync two directories based on LastWriteTime
 function Sync-DirectoryNewer {
     param (
         [string]$SourceDir,
         [string]$DestDir
     )
-    $sourceFiles = Get-ChildItem -Path $SourceDir -Recurse -File
+    if (-not (Test-Path $SourceDir)) { return }
+    $sourceFiles = Get-ChildItem -Path $SourceDir -Recurse -File | Where-Object {
+        $_.FullName -notmatch '(\\__pycache__\\|\\\.git\\|\\node_modules\\)' -and
+        $_.Name -notmatch '(\.pyc$|\.pyo$|\.env)'
+    }
     foreach ($sf in $sourceFiles) {
         $relativePath = $sf.FullName.Substring($SourceDir.Length).TrimStart("\", "/")
         $destFile = Join-Path $DestDir $relativePath
-        
+
         $shouldCopy = $false
         if (-not (Test-Path $destFile)) {
             $shouldCopy = $true
@@ -60,16 +67,25 @@ function Sync-DirectoryNewer {
     }
 }
 
-# Global -> Repo (Newer files)
+Write-Host "`n[2/4] Syncing standalone skills and custom plugins (newer files take precedence)..." -ForegroundColor Yellow
 Sync-DirectoryNewer -SourceDir $GlobalSkillsDir -DestDir $RepoSkillsDir
-# Repo -> Global (Newer files)
 Sync-DirectoryNewer -SourceDir $RepoSkillsDir -DestDir $GlobalSkillsDir
 
+foreach ($pl in $CustomPlugins) {
+    $gPl = Join-Path $GlobalPluginsDir $pl
+    $rPl = Join-Path $RepoPluginsDir $pl
+    if (Test-Path $gPl) { Sync-DirectoryNewer -SourceDir $gPl -DestDir $rPl }
+    if (Test-Path $rPl) { Sync-DirectoryNewer -SourceDir $rPl -DestDir $gPl }
+}
 Write-Host "  Sync complete!" -ForegroundColor Green
 
-# --- Git 差分チェック ---
 Write-Host "`n[3/4] Checking for Git changes in repository..." -ForegroundColor Yellow
 Set-Location $CurrentDir
+$CurrentBranch = (git branch --show-current).Trim()
+if ([string]::IsNullOrWhiteSpace($CurrentBranch)) {
+    throw "Unable to determine current Git branch."
+}
+Write-Host "  Current Branch: $CurrentBranch" -ForegroundColor Cyan
 
 $gitStatus = git status --porcelain
 if ([string]::IsNullOrWhiteSpace($gitStatus)) {
@@ -80,10 +96,9 @@ if ([string]::IsNullOrWhiteSpace($gitStatus)) {
 Write-Host "Detected changes:" -ForegroundColor Cyan
 git status --short
 
-# --- コミットメッセージの決定 (引数 or 対話入力) ---
-$defaultMessage = "Update skills: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+$defaultMessage = "chore: スキルとドキュメントを更新 (" + (Get-Date -Format "yyyy-MM-dd HH:mm") + ")"
 if ([string]::IsNullOrWhiteSpace($CommitMessage)) {
-    Write-Host "`n[4/4] Commit & Push" -ForegroundColor Yellow
+    Write-Host "`n[4/4] Commit & Push to origin/$CurrentBranch" -ForegroundColor Yellow
     Write-Host "Enter commit message (Press Enter for default: '$defaultMessage'):" -ForegroundColor White
     $inputMsg = Read-Host "Commit Message"
     if ([string]::IsNullOrWhiteSpace($inputMsg)) {
@@ -93,17 +108,17 @@ if ([string]::IsNullOrWhiteSpace($CommitMessage)) {
     }
 }
 
-# --- Git Add, Commit & Push ---
 Write-Host "`nAdding changes to git..." -ForegroundColor Cyan
-git add .
+git add -A
 
 Write-Host "Committing with message: '$CommitMessage'..." -ForegroundColor Cyan
 git commit -m "$CommitMessage"
 
-Write-Host "Pushing to GitHub (origin main)..." -ForegroundColor Cyan
-git push origin main
+Write-Host "Pushing to GitHub (origin $CurrentBranch)..." -ForegroundColor Cyan
+git push -u origin $CurrentBranch
 
 Write-Host "`n==========================================" -ForegroundColor Green
 Write-Host " Successfully published to GitHub!        " -ForegroundColor Green
+Write-Host " Branch: $CurrentBranch" -ForegroundColor Green
 Write-Host " URL: https://github.com/kohma0714t-arch/antigravity-skills" -ForegroundColor Green
 Write-Host "==========================================" -ForegroundColor Green

@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity 有効スキル総合カタログ（全53件）</title>
+<style>
+  :root {
+    --bg-paper: #F7F9FC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EEF2F8;
+    --bg-hover: #F1F5FA;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --accent: #1D4ED8;
+    --accent-hover: #1E40AF;
+    --accent-soft: #DBEAFE;
+    --border: #DCE3EE;
+    --border-strong: #CBD5E1;
+
+    --src-user-bg: #EFF6FF;
+    --src-user-fg: #1D4ED8;
+    --src-user-bd: #BFDBFE;
+
+    --src-gcs-bg: #F0FDF4;
+    --src-gcs-fg: #15803D;
+    --src-gcs-bd: #BBF7D0;
+
+    --src-wcp-bg: #FFF7ED;
+    --src-wcp-fg: #C2410C;
+    --src-wcp-bd: #FED7AA;
+
+    --src-ads-bg: #F5F3FF;
+    --src-ads-fg: #6D28D9;
+    --src-ads-bd: #DDD6FE;
+
+    --src-not-bg: #F0FDFA;
+    --src-not-fg: #0F766E;
+    --src-not-bd: #99F6E4;
+
+    --src-bin-bg: #F1F5F9;
+    --src-bin-fg: #334155;
+    --src-bin-bd: #CBD5E1;
+
+    --font-sans: 'BIZ UDPGothic', 'Yu Gothic UI', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+    --sidebar-w: 280px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg-paper);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .mono { font-family: var(--font-mono); }
+
+  .app-shell { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sidebar-brand { border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .brand-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+  .count-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 11.5px; }
+
+  .mobile-filter-toggle {
+    display: none;
+    width: 100%;
+    padding: 9px 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sidebar-controls { display: flex; flex-direction: column; gap: 18px; }
+  .control-group { display: flex; flex-direction: column; gap: 7px; }
+  .control-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; }
+
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%;
+    padding: 8px 34px 8px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); background: var(--bg-surface); }
+  .search-kbd {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; pointer-events: none;
+  }
+
+  .filter-list { display: flex; flex-direction: column; gap: 3px; }
+  .filter-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; padding: 6px 9px; border: 1px solid transparent; border-radius: var(--radius-sm);
+    background: transparent; color: var(--text-secondary); font-family: var(--font-sans); font-size: 12.5px; text-align: left; cursor: pointer;
+  }
+  .filter-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .filter-btn.active { background: var(--accent-soft); color: var(--accent-hover); border-color: #BFDBFE; font-weight: 700; }
+  .filter-btn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .filter-count { flex-shrink: 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); background: var(--bg-subtle); padding: 1px 6px; border-radius: 999px; }
+  .filter-btn.active .filter-count { background: var(--bg-surface); color: var(--accent); }
+
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg-subtle); padding: 3px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .seg-btn { padding: 6px 8px; border: none; border-radius: 4px; background: transparent; color: var(--text-secondary); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .seg-btn.active { background: var(--bg-surface); color: var(--accent); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+
+  .main-wrap { flex: 1; min-width: 0; padding: 26px 32px 64px; }
+  .main-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+  .hero-header { background: var(--bg-surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius-md); padding: 22px 24px 18px; }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+  .hero-title { margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-desc { margin: 0; color: var(--text-secondary); font-size: 13.5px; max-width: 72ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-outline { padding: 7px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-outline[aria-expanded="true"] { background: var(--accent-soft); border-color: #BFDBFE; color: var(--accent); }
+
+  .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .stat-cell { background: var(--bg-paper); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; }
+  .stat-label { font-size: 11.5px; color: var(--text-secondary); margin-bottom: 2px; }
+  .stat-value { font-size: 18px; font-weight: 800; color: var(--text-primary); font-family: var(--font-mono); }
+  .stat-sub { font-size: 11px; color: var(--text-muted); }
+
+  .ref-panel { display: none; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; }
+  .ref-panel.open { display: block; }
+  .ref-panel-title { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+
+  .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .compare-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--bg-paper); }
+  .compare-pair { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .compare-box p { margin: 4px 0; font-size: 12.5px; color: var(--text-secondary); }
+
+  .flow-diagram { display: flex; flex-direction: column; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .flow-node { background: var(--bg-paper); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 6px 10px; font-size: 12px; }
+  .flow-node strong { display: block; font-family: var(--font-mono); font-size: 12px; }
+  .flow-node span { color: var(--text-secondary); font-size: 11px; }
+  .flow-arrow { color: var(--accent); font-weight: 700; font-size: 13px; }
+
+  .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12.5px; }
+  .status-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-secondary); }
+  .active-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-primary); font-size: 11.5px; font-weight: 600; }
+  .reset-btn { padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-paper); color: var(--text-primary); font-family: var(--font-sans); font-size: 12px; cursor: pointer; }
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .category-section { display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px; }
+  .category-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .category-title { margin: 0; font-size: 16.5px; font-weight: 800; }
+  .category-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .skill-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s ease, box-shadow 0.2s ease; break-inside: avoid; }
+  .skill-card.highlighted { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2); }
+
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .skill-id { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--text-primary); background: var(--bg-subtle); padding: 2px 8px; border-radius: 5px; }
+  .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid transparent; }
+
+  .badge-user { background: var(--src-user-bg); color: var(--src-user-fg); border-color: var(--src-user-bd); }
+  .badge-game-creator-suite { background: var(--src-gcs-bg); color: var(--src-gcs-fg); border-color: var(--src-gcs-bd); }
+  .badge-webgame-creator-pack { background: var(--src-wcp-bg); color: var(--src-wcp-fg); border-color: var(--src-wcp-bd); }
+  .badge-app-dev-suite { background: var(--src-ads-bg); color: var(--src-ads-fg); border-color: var(--src-ads-bd); }
+  .badge-notion { background: var(--src-not-bg); color: var(--src-not-fg); border-color: var(--src-not-bd); }
+  .badge-builtin { background: var(--src-bin-bg); color: var(--src-bin-fg); border-color: var(--src-bin-bd); }
+
+  .badge-auto { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+  .badge-internal { background: #FEE2E2; color: #991B1B; border-color: #FECACA; }
+
+  .skill-title { margin: 0; font-size: 14.5px; font-weight: 700; }
+  .skill-desc { margin: 0; color: var(--text-secondary); font-size: 13px; }
+  .usecase-block { border-left: 2px solid var(--accent-soft); padding-left: 10px; }
+  .sub-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .usecase-list { margin: 0; padding-left: 16px; color: var(--text-primary); font-size: 12.5px; }
+  .usecase-list li + li { margin-top: 2px; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .trigger-chip { border: 1px solid var(--border); background: var(--bg-paper); color: var(--text-primary); border-radius: 5px; padding: 3px 8px; font-family: var(--font-sans); font-size: 11.5px; cursor: pointer; }
+  .trigger-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); }
+  .dep-chip { border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-secondary); border-radius: 5px; padding: 2px 7px; font-family: var(--font-mono); font-size: 11px; }
+  .link-chip { border: 1px solid #BFDBFE; background: #EFF6FF; color: var(--accent); border-radius: 5px; padding: 2px 8px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .link-chip:hover { background: var(--accent); color: #FFFFFF; }
+
+  .card-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .path-text { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy-path-btn { flex-shrink: 0; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary); border-radius: 4px; padding: 2px 7px; font-size: 11px; cursor: pointer; }
+  .copy-path-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .table-wrap { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto; }
+  table.skill-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .skill-table th { background: var(--bg-subtle); color: var(--text-primary); text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+  .skill-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); }
+  .skill-table tr:last-child td { border-bottom: none; }
+  .skill-table tr:hover td { background: var(--bg-paper); }
+
+  .empty-state { background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); padding: 36px 20px; text-align: center; color: var(--text-secondary); }
+  .footer-notes { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 22px; margin-top: 8px; }
+  .footer-notes h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+  .footer-notes ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 12.5px; }
+  .footer-notes li + li { margin-top: 4px; }
+
+  .toast { position: fixed; right: 22px; bottom: 22px; background: var(--text-primary); color: #FFFFFF; padding: 9px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 100; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1080px) {
+    .card-grid, .compare-grid { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .app-shell { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); padding: 14px 16px; }
+    .mobile-filter-toggle { display: block; }
+    .sidebar-controls { display: none; }
+    .sidebar-controls.open { display: flex; }
+    .main-wrap { padding: 18px 16px 48px; }
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .sidebar, .hero-actions, .status-bar, .copy-path-btn, .toast { display: none !important; }
+    .main-wrap { padding: 0; }
+    .card-grid { grid-template-columns: 1fr 1fr; }
+    .skill-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="フィルタと検索">
+    <div class="sidebar-brand">
+      <h1 class="brand-title">Skills Catalog</h1>
+      <div class="brand-meta">
+        <span>有効スキル索引</span>
+        <span class="count-pill" id="sidebarCount">53 / 53 件</span>
+      </div>
+    </div>
+
+    <button type="button" class="mobile-filter-toggle" id="mobileToggle" aria-expanded="false">
+      検索・絞り込みパネルを開く
+    </button>
+
+    <div class="sidebar-controls" id="sidebarControls">
+      <div class="control-group">
+        <label class="control-label" for="searchInput">
+          <span>キーワード検索</span>
+          <span style="font-weight:400; color:var(--text-muted);">Escで解除</span>
+        </label>
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="スキル名・依存・コマンド...">
+          <span class="search-kbd">/</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">表示モード</div>
+        <div class="segmented" role="group" aria-label="表示モード">
+          <button type="button" class="seg-btn active" data-view="cards">カード表示</button>
+          <button type="button" class="seg-btn" data-view="table">一覧表</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">提供元</div>
+        <div class="filter-list" id="sourceFilters"></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">カテゴリ</div>
+        <div class="filter-list" id="categoryFilters"></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">呼び出し種別</div>
+        <div class="filter-list" id="invocationFilters"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-wrap">
+    <div class="main-inner">
+      <header class="hero-header">
+        <div class="hero-top">
+          <div>
+            <h2 class="hero-title">Antigravity 有効スキル総合カタログ（全53件）</h2>
+            <p class="hero-desc">
+              リポジトリ収録の自作スキル＆プラグイン（28件）に加え、公式 Notion プラグイン（12件）およびビルトイン標準（13件）を含む全 53 スキルの説明・利用場面・依存関係を検索できるリファレンスです。
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-outline" id="toggleCompareBtn" aria-expanded="false" aria-controls="comparePanel">
+              類似スキルの使い分け
+            </button>
+            <button type="button" class="btn-outline" id="toggleFlowBtn" aria-expanded="false" aria-controls="flowPanel">
+              ゲーム制作連携フロー
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <div class="stat-label">有効スキル総数</div>
+            <div class="stat-value">53</div>
+            <div class="stat-sub">直接呼び出し可 49件</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">リポジトリ収録</div>
+            <div class="stat-value">28</div>
+            <div class="stat-sub">単体11 + 自作プラグイン17</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">公式 Notion</div>
+            <div class="stat-value">12</div>
+            <div class="stat-sub">Notion MCP 連携</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">ビルトイン</div>
+            <div class="stat-value">13</div>
+            <div class="stat-sub">自動/内部専用 4件含む</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="ref-panel" id="comparePanel" aria-label="類似スキルの使い分け">
+        <h3 class="ref-panel-title">類似スキルの使い分けガイド</h3>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <div class="compare-pair">paper-cobalt-slides vs revealjs-presenter</div>
+            <p><strong>通常優先：</strong>日本語スライドや「いつものデザインで」は <code>paper-cobalt-slides</code>。</p>
+            <p><strong>使い分け：</strong>コバルト青白以外の汎用テーマ・別デザインを明示したい場合のみ <code>revealjs-presenter</code>。</p>
+          </div>
+          <div class="compare-box">
+            <div class="compare-pair">web-3d-game-create vs threejs-game-director</div>
+            <p><strong>段階的構築：</strong>3D-GDD 策定と 5 専門サブエージェントで堅実に作るなら <code>web-3d-game-create</code>。</p>
+            <p><strong>高速＆最適化：</strong>1行アイデアからの即時プロトタイプやフレーム落ち 10 大パターン最適化なら <code>threejs-game-director</code>。</p>
+          </div>
+          <div class="compare-box">
+            <div class="compare-pair">game-spec-architect vs game-plan-director</div>
+            <p><strong>要件定義重視：</strong>ヒアリング主導で GDD/spec.md とタスク分解を作るなら <code>game-spec-architect</code>。</p>
+            <p><strong>数値＆進捗：</strong><code>calc_balance.py</code> の数値計算や Spec-&gt;Design-&gt;Build 進捗管理を含めるなら <code>game-plan-director</code>。</p>
+          </div>
+          <div class="compare-box">
+            <div class="compare-pair">grill-me vs grilling</div>
+            <p><strong>網羅的設計詰め：</strong>実装前に仕様・アーキテクチャを深いインタビューで固めるなら <code>grill-me</code>。</p>
+            <p><strong>ストレステスト：</strong>計画や意思決定の前提・甘さを短時間で鋭く検証したいなら <code>grilling</code>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ref-panel" id="flowPanel" aria-label="ゲーム制作連携フロー">
+        <h3 class="ref-panel-title">ゲーム制作スキル連携パイプライン（game-creator-suite）</h3>
+        <div class="flow-diagram">
+          <div class="flow-row">
+            <div class="flow-node"><strong>game-story-architect</strong><span>物語・世界観共創</span></div>
+            <span class="flow-arrow">-&gt;</span>
+            <div class="flow-node"><strong>story-asset-extractor</strong><span>全必要素材を一覧化</span></div>
+            <span class="flow-arrow">-&gt;</span>
+            <div class="flow-node"><strong>game-art-director</strong><span>配色・UI・質感規約</span></div>
+            <span class="flow-arrow">-&gt;</span>
+            <div class="flow-node"><strong>game-2d-asset-crafter</strong><span>2D切り出し・シート化</span></div>
+          </div>
+          <div class="flow-row" style="padding-left: 24px;">
+            <span class="flow-arrow">+</span>
+            <div class="flow-node"><strong>character-2d-animator</strong><span>4方向アニメ＆検証</span></div>
+            <span class="flow-arrow">+</span>
+            <div class="flow-node"><strong>topdown-2d-map-architect</strong><span>マップ＆BFS到達検証</span></div>
+            <span class="flow-arrow">-&gt;</span>
+            <div class="flow-node"><strong>godot-2d-specialist</strong><span>Godot 4.x 2D実装</span></div>
+          </div>
+          <div class="flow-row" style="padding-left: 24px;">
+            <span class="flow-arrow">+</span>
+            <div class="flow-node"><strong>blender-asset-creator</strong><span>Blender 5.2 モデル＆コリジョン</span></div>
+            <span class="flow-arrow">-&gt;</span>
+            <div class="flow-node"><strong>godot-3d-specialist</strong><span>Godot 4.x 3D実装</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="status-bar">
+        <div class="status-left" id="statusLeft">
+          <span>表示中: <strong id="visibleCount">53</strong> / 53 件</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetFiltersBtn">絞り込みをリセット</button>
+      </div>
+
+      <div id="catalogContainer"></div>
+
+      <section class="footer-notes" aria-label="補足情報">
+        <h2>補足：今回カタログ対象外としたスキル（無効化中・特定フォルダ内）</h2>
+        <ul>
+          <li><strong>無効化中のプラグイン（<code>config.json</code> で <code>enabled: false</code>）</strong>：<code>vercel-plugin</code>（Next.js / AI SDK / Vercel Deploy 等 41 件）、<code>remotion-suite</code>（動画生成プラグイン）</li>
+          <li><strong>特定プロジェクト専用スキル</strong>：<code>math-physics-sheet</code>（<code>Study_exam/.agents/skills/math-physics-sheet/SKILL.md</code>）</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
+
+<script>
+const CATEGORIES = [
+  { id: 'game-plan', label: '1. ゲーム企画・ストーリー・デザイン' },
+  { id: 'game-asset', label: '2. ゲーム素材・アニメ・マップ制作' },
+  { id: 'game-impl', label: '3. ゲーム実装（Godot / Web 2D・3D）' },
+  { id: 'app-creative', label: '4. アプリ・Web・UI・動画・プレゼン' },
+  { id: 'dev-support', label: '5. 開発支援・壁打ち・収益設計・Git' },
+  { id: 'notion-ops', label: '6. Notion連携・ドキュメント・管理' },
+  { id: 'agy-system', label: '7. Antigravity設定・拡張・Swarm管理' }
+];
+
+const SOURCES = [
+  { id: 'user', label: 'ユーザー追加 (11)' },
+  { id: 'game-creator-suite', label: 'game-creator-suite (12)' },
+  { id: 'webgame-creator-pack', label: 'webgame-creator-pack (3)' },
+  { id: 'app-dev-suite', label: 'app-dev-suite (2)' },
+  { id: 'notion', label: 'notion 公式 (12)' },
+  { id: 'builtin', label: 'ビルトイン (13)' }
+];
+
+const INVOCATIONS = [
+  { id: 'direct', label: '直接呼び出し可' },
+  { id: 'auto', label: '自動・API系' },
+  { id: 'internal', label: '/swarm 内部専用' }
+];
+
+const SKILLS = [
+  // 1. ゲーム企画・ストーリー・デザイン (5)
+  {
+    id: 'game-spec-architect',
+    title: 'ゲーム仕様策定オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-plan',
+    invocation: 'direct',
+    summary: 'ヒアリング主導で企画壁打ち・MVP仕様書（GDD/spec.md）・条件付きマネタイズ設計を実施',
+    description: 'ゲーム企画のアイデア壁打ち・要件定義から、実装可能なMVP仕様書（GDD/spec.md）の策定、具体的なタスク分解までをヒアリング主導型で推進します。収益化あり時は spec-monetization-strategist が docs/monetization.md を策定します。',
+    useCases: [
+      '漠然としたゲームアイデアを具体的なシステム・ルールへ落とし込みたいとき',
+      '実装着手前にMVPの範囲とタスク一覧（GDD）を固めたいとき'
+    ],
+    triggers: ['ゲームを作りたい', 'ゲームの仕様書を作って', '企画の壁打ちをして', '/game-spec', '/gdd'],
+    deps: ['サブエージェント4種'],
+    links: ['game-art-director', 'game-story-architect', 'monetization-strategist'],
+    path: 'plugins/game-creator-suite/skills/game-spec-architect/SKILL.md'
+  },
+  {
+    id: 'game-plan-director',
+    title: '企画＆進行管理オーケストレーター',
+    source: 'webgame-creator-pack',
+    category: 'game-plan',
+    invocation: 'direct',
+    summary: '企画設計思考＋戦闘数値バランス計算（calc_balance.py）＋条件付き経済設計＋進捗管理を統括',
+    description: 'ベテランゲームプランナーの設計思考と自律開発・進捗管理ダッシュボードを統合した親ディレクタースキルです。コアループ設計、戦闘数値バランス計算（calc_balance.py）、条件付きゲーム内経済設計（monetization-economist）、Spec->Design->Buildの進行管理を行います。',
+    useCases: [
+      'コアループ設計に加え、HP・攻撃力・成長曲線などの戦闘数値バランスを計算検証したいとき',
+      '仕様から実装までの開発進捗をダッシュボード形式で一貫管理したいとき'
+    ],
+    triggers: ['ゲームの企画を立てたい', '数値バランスを計算して', 'ゲーム開発の進捗を管理して', '/game-plan', '/game-produce'],
+    deps: ['Python 3 (標準ライブラリ)'],
+    links: ['game-spec-architect', 'monetization-strategist', 'threejs-game-director'],
+    path: 'plugins/webgame-creator-pack/skills/game-plan-director/SKILL.md'
+  },
+  {
+    id: 'game-story-architect',
+    title: 'ゲームストーリー共創オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-plan',
+    invocation: 'direct',
+    summary: '段階的ヒアリングで世界観・キャラ・ステージ連動プロットを共創',
+    description: 'ユーザーと段階的なヒアリングを行いながら、魅力的なストーリー、世界観、キャラクター設定、ステージ連動プロット（story.md）を共創・策定する親オーケストレータースキルです。',
+    useCases: [
+      'RPGやアドベンチャーの世界観・キャラクター・あらすじを対話しながら作りたいとき',
+      'ステージ進行と物語の展開を対応づけたプロットを作りたいとき'
+    ],
+    triggers: ['ゲームのストーリーを考えたい', 'シナリオを作って', 'ゲームの世界観を相談したい', '/game-story', '/story-create'],
+    deps: ['なし (Markdownテンプレート)'],
+    links: ['story-asset-extractor'],
+    path: 'plugins/game-creator-suite/skills/game-story-architect/SKILL.md'
+  },
+  {
+    id: 'story-asset-extractor',
+    title: 'ストーリー起点アセット抽出オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-plan',
+    invocation: 'direct',
+    summary: 'story.mdから2D/3Dビジュアル・背景・音・UIの全必要素材を抽出しマトリクス化',
+    description: '策定されたストーリー仕様書（story.md）やシナリオから、ゲーム制作に必要な全アセット（2D/3Dビジュアル、背景、アイテム、BGM/効果音、UI演出）を網羅的に洗い出し、2D/3D両対応の詳細アセットマトリクスを作成します。',
+    useCases: [
+      'シナリオ完成後に、立ち絵・背景・プロップ・SEが何点必要か漏れなく洗い出したいとき',
+      '2D/3D別のアセット制作リストと制作計画を立てたいとき'
+    ],
+    triggers: ['ストーリーから素材を洗い出して', '必要なアセットを一覧化して', '素材リストを作って', '/story-asset', '/asset-extract'],
+    deps: ['なし'],
+    links: ['game-story-architect', 'game-art-director'],
+    path: 'plugins/game-creator-suite/skills/story-asset-extractor/SKILL.md'
+  },
+  {
+    id: 'game-art-director',
+    title: 'ゲームアートディレクション＆デザイン統括',
+    source: 'game-creator-suite',
+    category: 'game-plan',
+    invocation: 'direct',
+    summary: 'カラーパレット・UI/HUD・質感・VFXを統括し、絵文字乱用やチープさを排除',
+    description: 'ゲーム全体のビジュアル調和、カラーパレット、UI/HUDデザイン、質感、VFXを統括し、AI特有の安易な絵文字多用や画一的デザインを排除してデザイン規約を策定するアートディレクションスキルです。',
+    useCases: [
+      'ゲーム開発開始時や素材制作前に、配色・フォント・UIの統一ルール（デザイン規約）を決めたいとき',
+      'ゲーム画面全体の見た目やHUDの質感をプロ水準に整えたいとき'
+    ],
+    triggers: ['ゲームのデザインを決めたい', 'アートディレクションをして', 'カラーパレットを決めたい', '/game-art', '/art-director'],
+    deps: ['なし'],
+    links: ['game-2d-asset-crafter', 'blender-asset-creator'],
+    path: 'plugins/game-creator-suite/skills/game-art-director/SKILL.md'
+  },
+
+  // 2. ゲーム素材・アニメーション・マップ制作 (5)
+  {
+    id: 'game-2d-asset-crafter',
+    title: '2D素材制作・自律反復検証オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-asset',
+    invocation: 'direct',
+    summary: '2D素材の切り出し・補完生成・二段階品質検証・スプライトシート化を一貫実行',
+    description: '2Dゲームにおけるキャラクター、スプライト、タイル、アイテム、UI等の切り出し・生成・二段階品質検証・スプライトシート化を一貫して行う自律反復型アセット制作スキルです。',
+    useCases: [
+      'デザイン画像からゲーム用パーツを切り出したり、不足素材を同じ画風で補完したりしたいとき',
+      'サイズや透過処理を整えてスプライトシートとして書き出したいとき'
+    ],
+    triggers: ['2Dゲームの素材を作りたい', 'スプライトを切り出して', 'スプライトシートを作成して', '/2d-asset-craft', '/sprite-craft'],
+    deps: ['Python 3 + Pillow', 'generate_image'],
+    links: ['character-2d-animator', 'topdown-2d-map-architect'],
+    path: 'plugins/game-creator-suite/skills/game-2d-asset-crafter/SKILL.md'
+  },
+  {
+    id: 'character-2d-animator',
+    title: '2Dキャラアニメーション制作＆自律検証',
+    source: 'game-creator-suite',
+    category: 'game-asset',
+    invocation: 'direct',
+    summary: '4方向連続コマ展開・頭身ブレ/重心ジッター自動テスト・GIF/SpriteFrames出力',
+    description: '基準スプライトからプレイヤー・敵モブ・NPCの歩行・待機・攻撃・被弾・ダッシュ・死亡などの4方向連続コマを生成し、頭身ブレや重心ジッター、ループ滑らかさを自動検証してプレビューGIFやGodot 4.x SpriteFramesを出力します。',
+    useCases: [
+      '静止画スプライトからゲームで動かせる4方向の歩行・攻撃アニメーションを作りたいとき',
+      'コマ間のガタつきを自動検証し、Godot用SpriteFramesへ書き出したいとき'
+    ],
+    triggers: ['キャラクターのアニメーションを作りたい', '歩行アニメーションを作成して', '攻撃モーションを作って', '/character-anim', '/2d-anim-craft'],
+    deps: ['Python 3 + Pillow', 'Godot 4.x (出力先)'],
+    links: ['godot-2d-specialist'],
+    path: 'plugins/game-creator-suite/skills/character-2d-animator/SKILL.md'
+  },
+  {
+    id: 'topdown-2d-map-architect',
+    title: 'マップ・ステージ設計＆自律検証',
+    source: 'game-creator-suite',
+    category: 'game-asset',
+    invocation: 'direct',
+    summary: 'トップダウン2Dマップ生成・BFS到達性＆タイル接続検証・TileMapLayer出力',
+    description: '抽出されたタイル・壁・床・プロップ等の素材からトップダウン2Dステージを構築し、BFS経路到達性やタイル接続整合性を自動テストして、合格するまで自律修正したうえでGodot 4.x TileMapLayerやプレビュー画像を出力します。',
+    useCases: [
+      '見下ろし型RPGやダンジョンのマップをタイル素材から構築したいとき',
+      'スタートからゴールまで詰みなく到達できるか自動検証したいとき'
+    ],
+    triggers: ['トップダウンのマップを作りたい', 'ダンジョンを生成して', 'タイルマップを作って', '/topdown-map', '/map-craft'],
+    deps: ['Python 3 + Pillow', 'Godot 4.x (出力先)'],
+    links: ['godot-2d-specialist'],
+    path: 'plugins/game-creator-suite/skills/topdown-2d-map-architect/SKILL.md'
+  },
+  {
+    id: 'pixel-sprite-studio',
+    title: '2Dドット絵＆スプライトシート工房',
+    source: 'webgame-creator-pack',
+    category: 'game-asset',
+    invocation: 'direct',
+    summary: 'Mono-Pixによる偽ピクセルアート補正＆一貫性のあるポーズ展開・シート化',
+    description: 'AI生成画像特有の輪郭ぼやけ・不揃いグリッドを真のピクセルグリッドへ修正するMono-Pixアルゴリズムと、基準画像からキャラ整合性を保ったポーズ展開・スプライトシート化を一貫して行う2Dスプライト専門スキルです。',
+    useCases: [
+      'AI生成したドット絵の滲みやピクセル崩れをクリーンなドットグリッドに直したいとき',
+      'ドット絵キャラの一貫性を保ったまま別ポーズのスプライトシートを作りたいとき'
+    ],
+    triggers: ['ドット絵を作りたい', 'AIドット絵のぼやけを直して', 'ピクセルアートを生成して', '/pixel-sprite', '/sprite-gen', '/mono-pix'],
+    deps: ['Python 3 + Pillow'],
+    links: ['game-2d-asset-crafter'],
+    path: 'plugins/webgame-creator-pack/skills/pixel-sprite-studio/SKILL.md'
+  },
+  {
+    id: 'blender-asset-creator',
+    title: 'Blender 3Dアセット制作＆連携オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-asset',
+    invocation: 'direct',
+    summary: 'Blender 5.2 Pythonヘッドレス自動モデリング・アニメーション・Godot用コリジョン生成',
+    description: 'Blender 5.2を活用し、Pythonスクリプトによるヘッドレス3D自動モデリング・マテリアル設定・アニメーション・Godot用自動コリジョン生成、および手動モデリング支援を行います。',
+    useCases: [
+      'Pythonスクリプトでプロップ・建物・簡易モデルなどの.blendファイルを自動生成したいとき',
+      'Godot 3Dへそのまま読み込めるコリジョン形状付き3Dアセットを作りたいとき'
+    ],
+    triggers: ['Blenderでモデルを作りたい', '3D素材を生成して', '.blendを作成して', '/blender-create', '/blender-asset'],
+    deps: ['Blender 5.2 (bpy)'],
+    links: ['godot-3d-specialist'],
+    path: 'plugins/game-creator-suite/skills/blender-asset-creator/SKILL.md'
+  },
+
+  // 3. ゲーム実装（Godot / Web 2D・3D） (5)
+  {
+    id: 'godot-2d-specialist',
+    title: 'Godot 2D専門開発オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-impl',
+    invocation: 'direct',
+    summary: 'Godot 4.x 2Dゲーム実装（CharacterBody2D・ステートマシン・TileMapLayer・CLI検証）',
+    description: 'Godot 4.xでの2Dゲーム（プラットフォーマー、トップダウン、パズル等）開発を専門に行います。CharacterBody2D物理、ステートマシン、TileMapLayer、VFX、オーディオ管理、洗練UI、CLI自動検証を統括します。',
+    useCases: [
+      'Godot 4.xで2DアクションやトップダウンRPGのシーン・物理・ステートマシンを実装したいとき',
+      '素材・アニメーション・マップを統合してCLIで動作確認まで通したいとき'
+    ],
+    triggers: ['Godotで2Dゲームを作りたい', '2Dゲームを実装して', '2Dの当たり判定や物理を設定して', '/godot-2d'],
+    deps: ['Godot 4.x CLI'],
+    links: ['game-2d-asset-crafter', 'character-2d-animator', 'topdown-2d-map-architect'],
+    path: 'plugins/game-creator-suite/skills/godot-2d-specialist/SKILL.md'
+  },
+  {
+    id: 'godot-3d-specialist',
+    title: 'Godot 3D専門開発オーケストレーター',
+    source: 'game-creator-suite',
+    category: 'game-impl',
+    invocation: 'direct',
+    summary: 'Godot 4.x 3Dゲーム実装（SpringArm3Dカメラ・.blend直接統合・CLI検証）',
+    description: 'Godot 4.xでの3Dゲーム（3Dアクション、TPS、探索、アリーナ等）開発を専門に行います。CharacterBody3D、SpringArm3D追従カメラ、3D物理、.blend直接統合、WorldEnvironmentライティング、VFX・音響、CLI検証を統括します。',
+    useCases: [
+      'Godot 4.xで三人称3Dアクションや探索ゲームの操作・カメラ・環境を実装したいとき',
+      'Blenderで作成した.blendモデルをGodotの3D空間へ統合したいとき'
+    ],
+    triggers: ['Godotで3Dゲームを作りたい', '3Dアクションを実装して', 'BlenderモデルをGodotの3D空間に配置して', '/godot-3d'],
+    deps: ['Godot 4.x CLI'],
+    links: ['blender-asset-creator', 'sim-video-pipeline'],
+    path: 'plugins/game-creator-suite/skills/godot-3d-specialist/SKILL.md'
+  },
+  {
+    id: 'web-game-create',
+    title: 'Web Game Creator (2Dブラウザゲーム制作)',
+    source: 'game-creator-suite',
+    category: 'game-impl',
+    invocation: 'direct',
+    summary: 'Phaser 3 / Pixi.js / Vite 主軸の5専門＋条件付きマネタイズ専門エージェントで2Dゲーム制作',
+    description: 'Phaser 3 / Pixi.js / Viteを主軸に、企画・GDD策定から5つの専門サブエージェント（アセット・音響・ロジック・シーン・QA）および条件付きマネタイズ専門エージェント（game-monetization-specialist）を統括し、Webブラウザゲームを自律制作します。',
+    useCases: [
+      'ブラウザ上で遊べる2Dアクション・シューティング・パズルゲームを最初から最後まで作りたいとき',
+      'アセットや音響、収益導線、QAテストまでサブエージェント分業で完走させたいとき'
+    ],
+    triggers: ['/web-game-create', '/game-create', 'Webゲームを作りたい', 'ブラウザゲームを作りたい', 'Phaserでゲーム'],
+    deps: ['Node.js / npm / Vite', 'Phaser 3 / Pixi.js', 'generate_image'],
+    links: ['game-spec-architect', 'monetization-strategist'],
+    path: 'plugins/game-creator-suite/skills/web-game-create/SKILL.md'
+  },
+  {
+    id: 'web-3d-game-create',
+    title: 'Web 3D Game Creator (3Dブラウザゲーム制作)',
+    source: 'game-creator-suite',
+    category: 'game-impl',
+    invocation: 'direct',
+    summary: 'Three.js / Cannon-es / Rapier3D / TypeScript 主軸の5専門サブエージェント3D制作',
+    description: 'Three.js / Cannon-es（またはRapier3D）/ Vite / TypeScriptを主軸に、企画・3D-GDD策定から5つの専門3Dサブエージェント（3Dアセット・音響・ロジック・シーン・QA）を統括し、高品質なWeb3Dゲームを制作します。',
+    useCases: [
+      'TypeScript＋物理エンジンを用いた本格的な3Dブラウザゲーム（TPS・FPS・ドライビング等）を作りたいとき',
+      '3D-GDD策定からQA検証まで段階的にしっかり構築したいとき'
+    ],
+    triggers: ['/web-3d-game-create', '/3d-game-create', 'Web3Dゲームを作りたい', '3Dブラウザゲームを作りたい', 'FPSゲーム'],
+    deps: ['Node.js / npm / Vite', 'Three.js / Cannon-es', 'Polyfork MCP'],
+    links: ['threejs-game-director'],
+    path: 'plugins/game-creator-suite/skills/web-3d-game-create/SKILL.md'
+  },
+  {
+    id: 'threejs-game-director',
+    title: 'Three.js Game Director (高速試作＆最適化)',
+    source: 'webgame-creator-pack',
+    category: 'game-impl',
+    invocation: 'direct',
+    summary: '1行アイデアからの即時3Dプロトタイプ構築＋フレーム落ち10大パターン検出・最適化',
+    description: '1行アイデアからの即時3Dプロトタイプ構築（3dviz-pro-max）、ゲームプレイ・グラフィック・UI・音響の専門サブエージェント統括、およびフレーム落ち10大パターンの自動検出・最適化（andrew_game_perf）を一気通貫で実行します。',
+    useCases: [
+      '短いアイデアから最速で動かして試せるThree.js 3Dプロトタイプを作りたいとき',
+      '既存のThree.jsゲームのFPS低下・描画負荷原因を検出して最適化したいとき'
+    ],
+    triggers: ['Three.jsでゲームを作りたい', '3Dブラウザゲームを制作して', 'Web 3Dゲームを作って', '/threejs-game', '/3d-webgame', '/three-director'],
+    deps: ['Node.js / npm / Vite', 'Three.js / Cannon-es'],
+    links: ['web-3d-game-create', 'game-plan-director'],
+    path: 'plugins/webgame-creator-pack/skills/threejs-game-director/SKILL.md'
+  },
+
+  // 4. アプリ・Web・UI・動画・プレゼン制作 (7)
+  {
+    id: 'lead-app-architect',
+    title: 'モバイルアプリ制作 親オーケストレーター',
+    source: 'app-dev-suite',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: '仕様策定から5専門＋条件付きマネタイズ専門エージェント統括でExpoアプリを制作',
+    description: '仕様書（spec.md / usecases.md）の策定からプロジェクト初期化、5つの専門サブエージェント（アセット・型設計・ロジック・UI・QA）および収益化あり時の条件付きマネタイズ専門エージェント（monetization-specialist）を統括・ディスパッチし、Expo / React Nativeアプリを自律制作します。',
+    useCases: [
+      'iOS / Android対応のExpo / React Nativeスマホアプリを仕様策定・収益設計からQAまで一気通貫で作りたいとき'
+    ],
+    triggers: ['/expo-app-create', '/app-create', '/lead-app-architect', 'Expoでアプリを作りたい', 'スマホアプリを作りたい'],
+    deps: ['Node.js / npm / Expo', 'TypeScript / Zod / Zustand', 'generate_image'],
+    links: ['frontend-design', 'monetization-strategist', 'notion-spec-to-implementation'],
+    path: 'plugins/app-dev-suite/skills/lead-app-architect/SKILL.md'
+  },
+  {
+    id: 'web-create',
+    title: 'フルスタックWebアプリ構築オーケストレーター',
+    source: 'app-dev-suite',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: '仕様〜デザイン・画像・課金UX設計・バックエンド・フロント・起動テストまで一貫構築',
+    description: 'フルスタックWebアプリのプロジェクトを、仕様策定からサブエージェントによるデザイン・画像生成・バックエンド・フロントエンド実装・起動テスト・自動修復（収益化あり時は monetization-specialist 連携含む）まで一貫して遂行するオーケストレーターです。',
+    useCases: [
+      'バックエンドとフロントエンドを含むWebアプリを新規立ち上げ〜起動確認まで完了させたいとき',
+      '新しいWebサービスのプロジェクト雛形やMVPを課金/プラン設計込みで構築したいとき'
+    ],
+    triggers: ['/web-create', '新しくWebアプリを作りたい', 'プロジェクトの雛形を作りたい'],
+    deps: ['Node.js / npm', 'Next.js or Vite', 'generate_image'],
+    links: ['frontend-design', 'monetization-strategist', 'notion-spec-to-implementation'],
+    path: 'plugins/app-dev-suite/skills/web-create/SKILL.md'
+  },
+  {
+    id: 'frontend-design',
+    title: 'フロントエンド・ビジュアルデザインガイド',
+    source: 'user',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: 'AIテンプレ感を排した意図的な配色・タイポグラフィ・UI刷新＆2段階ゲートレビュー',
+    description: '新規UI構築や既存UI刷新において、量産型テンプレートに陥らない独自のビジュアル方向性・カラーパレット・文字組みを設計し、Pass 1/Pass 2の独立レビューループを通じて品質を担保するデザインガイドです。',
+    useCases: [
+      'Webアプリやダッシュボードの見た目をテンプレっぽくない洗練されたデザインにしたいとき',
+      '既存UIのタイポグラフィ・余白・色使いを意図的なトーンへ刷新したいとき'
+    ],
+    triggers: ['UIデザインを良くしたい', 'フロントエンドのデザインを作って', '見た目を洗練させたい'],
+    deps: ['HTML / CSS / JS'],
+    links: ['web-create', 'lead-app-architect', 'generative_ui'],
+    path: 'skills/frontend-design/SKILL.md'
+  },
+  {
+    id: 'paper-cobalt-slides',
+    title: 'Paper & Cobalt スライドひな形',
+    source: 'user',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: '青白紙面＋コバルト1色・極太和文・図解中心のReveal.js 1HTML資料（最優先）',
+    description: 'ユーザー専用のReveal.jsスライド・デザインひな形「Paper & Cobalt」（青みのある白い紙面＋コバルト1色、極太和文見出し、図解主導）でWebプレゼン資料を単一HTMLファイルとして出力します。スライド依頼時はrevealjs-presenterより優先されます。',
+    useCases: [
+      '発表資料や勉強会・報告会スライドを「いつものPaper & Cobaltデザイン」で作りたいとき',
+      '図解中心の読みやすいReveal.jsプレゼンを単一HTMLファイルで出力したいとき'
+    ],
+    triggers: ['スライドを作って', 'プレゼン資料を作って', 'Reveal.jsで資料', 'いつものデザインで', 'このデザインで'],
+    deps: ['Reveal.js (単一HTML)'],
+    links: ['revealjs-presenter'],
+    path: 'skills/paper-cobalt-slides/SKILL.md'
+  },
+  {
+    id: 'revealjs-presenter',
+    title: 'RevealJS 汎用プレゼン資料生成',
+    source: 'user',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: '汎用Reveal.js HTMLプレゼン生成（構成・レイアウト・タイポグラフィ設計）',
+    description: '信頼性の高いレイアウト、整ったタイポグラフィ、効果的なビジュアル構成で汎用的なReveal.js HTMLプレゼンテーションを生成するスキルです。',
+    useCases: [
+      'Paper & Cobalt以外の別テーマや英語プレゼンなど汎用的なReveal.jsスライドを作りたいとき'
+    ],
+    triggers: ['RevealJSプレゼンを作って', '別テーマでReveal.jsスライド作成'],
+    deps: ['Reveal.js (HTML)'],
+    links: ['paper-cobalt-slides'],
+    path: 'skills/revealjs-presenter/SKILL.md'
+  },
+  {
+    id: 'sim-video-pipeline',
+    title: '3Dシミュレーション動画生成親オーケストレーター',
+    source: 'user',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: 'Godot 4.x 3Dオフスクリーン描画＋edge-tts＋FFmpegで縦型3Dシミュレーション動画生成',
+    description: 'Godot 4.xの確定論的3Dオフスクリーン描画、edge-ttsによるAI音声合成、Python + FFmpegによる多重トラック高画質エンコードを統合し、時間加速・スケール比較・タイムラプス・カウントダウン等の縦型3D動画を自動生成します。',
+    useCases: [
+      '縦型ショート動画向けに、3Dタイムラプスやスケール比較・時間加速の解説動画を生成したいとき',
+      '3D描画からAIナレーション合成・最終動画エンコードまでを自動パイプラインで回したいとき'
+    ],
+    triggers: ['シミュレーション動画を作りたい', '時間加速動画を作成して', '3Dタイムラプス動画', 'スケール比較動画', '/sim-video', '/sim-pipeline'],
+    deps: ['Python 3 + edge-tts', 'Godot 4.x CLI', 'FFmpeg'],
+    links: ['godot-3d-specialist'],
+    path: 'skills/sim-video-pipeline/SKILL.md'
+  },
+  {
+    id: 'generative_ui',
+    title: 'リッチインタラクティブ HTML ウィジェット描画',
+    source: 'builtin',
+    category: 'app-creative',
+    invocation: 'direct',
+    summary: 'チャット内インラインやArtifactで図解・可視化・対話UIウィジェットを描画',
+    description: 'テキストやMarkdownだけでは伝えにくい図解、データ可視化、インタラクティブ操作パネル、教育用ウォークスルーなどを、チャット内インラインまたはスタンドアロンArtifactのHTMLウィジェットとして描画します。',
+    useCases: [
+      'スライダーやボタンで動きを確かめられる解説用インタラクティブ図解を表示したいとき',
+      'データのグラフや構造チャートを会話内で視覚的に提示したいとき'
+    ],
+    triggers: ['インタラクティブな図解を出して', '動く可視化ウィジェットで見せて'],
+    deps: ['Antigravity Artifact / Inline UI'],
+    links: ['frontend-design'],
+    path: '~/.gemini/antigravity/builtin/skills/generative_ui/SKILL.md'
+  },
+
+  // 5. 開発支援・設計壁打ち・収益設計・Git・進捗管理 (7)
+  {
+    id: 'monetization-strategist',
+    title: 'マネタイズ戦略＆UX設計スペシャリスト',
+    source: 'user',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: 'IAP/サブスク・広告・Stripe・ゲーム内経済を設計し docs/monetization.md を策定',
+    description: 'アプリ（Expo/React Native・Web/SaaS）およびゲーム向けに、収益モデル選定、SKU・価格設計、ペイウォール/広告配置UX、ゲーム内経済バランス、KPI/LTV試算、ストア規約・日本法規チェック、実装エージェント引き継ぎ契約を docs/monetization.md として策定する戦略・UX設計特化スキルです。',
+    useCases: [
+      'アプリやゲームの課金・広告・投げ銭モデルや価格帯、導線UXを実装前に体系設計したいとき',
+      'Pay-to-Winやダークパターンを避けつつLTVを高める仕組みと規約チェックを行いたいとき'
+    ],
+    triggers: ['マネタイズを考えて', '収益化設計をして', '課金モデルを相談したい', '広告配置を設計して', '/monetize', '/monetization'],
+    deps: ['Markdown設計書 (docs/monetization.md)'],
+    links: ['lead-app-architect', 'web-create', 'web-game-create', 'game-spec-architect', 'game-plan-director'],
+    path: 'skills/monetization-strategist/SKILL.md'
+  },
+  {
+    id: 'grill-me',
+    title: 'Deep Interview & Spec Design',
+    source: 'user',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: '徹底的なインタビューで計画・アーキテクチャ・仕様を研ぎ澄ます壁打ちスキル',
+    description: '容赦ない深掘りインタビューを通じて、計画・アーキテクチャ・仕様書の曖昧さや抜け漏れを洗い出し、実装前に要件を完全に明確化する壁打ちスキルです。',
+    useCases: [
+      '実装前に要件の曖昧な点やエッジケースを質問攻めで明確にしたいとき',
+      'アーキテクチャ設計を対話形式で徹底的にブラッシュアップしたいとき'
+    ],
+    triggers: ['/grill-me', '仕様を深掘りして質問してほしい', '要件定義の壁打ちをして'],
+    deps: ['なし'],
+    links: ['grilling'],
+    path: 'skills/grill-me/SKILL.md'
+  },
+  {
+    id: 'grilling',
+    title: 'アイデア・意思決定のストレステスト',
+    source: 'user',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: '計画・意思決定・アイデアの前提や甘さを容赦なく突いて検証する壁打ちスキル',
+    description: '計画、意思決定、アイデアの前提や根拠に対して厳しく質問を投げかけ、思考の盲点やリスクを徹底的にストレステストする壁打ちスキルです。',
+    useCases: [
+      '自分の計画や技術選定に反論・批判的視点をぶつけてもらい、妥当性を試したいとき'
+    ],
+    triggers: ['grill', 'アイデアを厳しく検証して', '計画の穴を突いてほしい'],
+    deps: ['なし'],
+    links: ['grill-me'],
+    path: 'skills/grilling/SKILL.md'
+  },
+  {
+    id: 'git-commit-push',
+    title: 'Git Commit & Push ワークフロー',
+    source: 'user',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: '変更確認・ステージング・日本語Conventional Commits・GitHubプッシュを一括実行',
+    description: 'Gitリポジトリの変更確認、ステージング、Conventional Commits形式（日本語）のコミットメッセージ作成、コミット、およびGitHub（リモートリポジトリ）への安全なプッシュを一連の流れで実行します。',
+    useCases: [
+      '作業が一区切りついたタイミングで、差分確認から日本語コミット・GitHubプッシュまで一気に済ませたいとき'
+    ],
+    triggers: ['GitHubにプッシュして', 'コミットして', '変更をプッシュ', 'git push', '/git-push', 'コミットとプッシュをして'],
+    deps: ['Git CLI'],
+    links: ['project-secretary'],
+    path: 'skills/git-commit-push/SKILL.md'
+  },
+  {
+    id: 'project-secretary',
+    title: 'プロジェクト秘書 (Project Secretary)',
+    source: 'user',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: 'ファイル変更・gitログ/diff・会話文脈をビジネス調で要約し進捗レポートを作成',
+    description: '最近のファイル変更、gitのログやdiff、会話の文脈を統合し、ビジネスライクなトーンでプロジェクト進捗の要約や記録を作成するスキルです。',
+    useCases: [
+      '「今日何を進めたか」「最近の変更点」を日報・報告向けに簡潔にまとめたいとき',
+      'プロジェクトの現在地や進捗サマリーファイルを更新したいとき'
+    ],
+    triggers: ['/seacreter', 'seacreter', '/secretary', 'secretary', 'プロジェクトを要約して', '進捗レポートを出して'],
+    deps: ['Python 3 (標準ライブラリ)', 'Git CLI'],
+    links: ['git-commit-push', 'notion-weekly-project-digest'],
+    path: 'skills/project-secretary/SKILL.md'
+  },
+  {
+    id: 'automation',
+    title: 'スケジュール自動化ガイド',
+    source: 'builtin',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: '毎朝・毎週などのスケジュール実行バックグラウンド自動化を対話形式で設計・作成',
+    description: '「毎朝メールを要約する」「毎週月曜日にToDoを送る」といった定期実行・スケジュールされたバックグラウンド自動化タスクを、対話形式で設計・構築するガイドスキルです。',
+    useCases: [
+      '指定の時刻や曜日ごとに自動で実行される定例タスク・リマインドを作りたいとき'
+    ],
+    triggers: ['/automation', '毎朝〇〇を自動実行して', '定期スケジュールタスクを作りたい'],
+    deps: ['Antigravity schedule ツール'],
+    links: ['run-workflow', 'conversations'],
+    path: '~/.gemini/antigravity/builtin/skills/automation/SKILL.md'
+  },
+  {
+    id: 'run-workflow',
+    title: '動的 Python マルチエージェントワークフロー',
+    source: 'builtin',
+    category: 'dev-support',
+    invocation: 'direct',
+    summary: 'run_workflow ツールで複数エージェントを並列／段階実行・集約するPython制御ガイド',
+    description: 'run_workflow ツールを用いて、agent・parallel・pipeline・phase プリミティブにより多数のエージェントを並列実行・段階パイプライン化・集約するPythonスクリプトの記述と実行をガイドします。',
+    useCases: [
+      '多数のファイル・モジュール・レビュー観点へ一斉にエージェントをファンアウトして結果を集約したいとき',
+      '前段エージェントの出力を次段へ渡す多段階パイプラインを組みたいとき'
+    ],
+    triggers: ['ワークフローを実行して', '複数ファイルを並列調査するワークフローを書いて'],
+    deps: ['Antigravity run_workflow ツール'],
+    links: ['automation'],
+    path: '~/.gemini/antigravity/builtin/skills/run-workflow/SKILL.md'
+  },
+
+  // 6. Notion連携・ドキュメント・プロジェクト管理 (12)
+  {
+    id: 'notion-setup',
+    title: 'Notion エージェント連携初期設定',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'エージェントが好みや作業位置を記憶できるよう Notion を初期設定',
+    description: 'エージェントがユーザーの好み・作業コンテキストを記憶し、前回の続きから作業を再開できるよう Notion 環境を初期セットアップする公式スキルです。',
+    useCases: [
+      'Notion プラグイン導入直後に AI 作業用の基盤ページと設定を整えたいとき'
+    ],
+    triggers: ['Notionの初期設定をして', 'notion setup'],
+    deps: ['Notion MCP (notion_notion)', 'Notion認証'],
+    links: ['notion-set-up-my-project'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-setup/SKILL.md'
+  },
+  {
+    id: 'notion-set-up-my-project',
+    title: 'Notion プロジェクトホーム立ち上げ',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'タスク・ドキュメント・議事録を備えたプロジェクトホームを Notion に作成',
+    description: 'タスク・ドキュメント・議事録を備えた初期プロジェクトホームを Notion に構築し、チーム確認や Projects データベースへの紐付けを支援します。',
+    useCases: [
+      '新しい開発プロジェクトを Notion 上に立ち上げ、ドキュメントとタスクの受け皿を作りたいとき'
+    ],
+    triggers: ['Notionにプロジェクトを作って', 'プロジェクトホームを立ち上げて'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-setup', 'notion-spec-to-implementation', 'notion-weekly-project-digest'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-set-up-my-project/SKILL.md'
+  },
+  {
+    id: 'notion-spec-to-implementation',
+    title: 'Notion 仕様書から実装計画・進捗同期',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'Notion の仕様書から実装計画・リンク済みタスク・根拠付き進捗更新を生成',
+    description: 'Notion 上のプロダクト／技術仕様書（Spec）を読み込み、実装計画・リンク済みタスク分割・根拠付きの進捗更新へ変換し、仕様変更への追従も管理します。',
+    useCases: [
+      'Notion の仕様書を基に実装タスクへ分解し、開発進捗を根拠付きで Notion へ報告したいとき'
+    ],
+    triggers: ['Notionの仕様書から実装計画を作って', '仕様変更をタスクへ反映して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['lead-app-architect', 'web-create', 'notion-set-up-my-project'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-spec-to-implementation/SKILL.md'
+  },
+  {
+    id: 'notion-build-my-engineering-wiki',
+    title: 'エンジニアリング Wiki 構築',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: '技術資料や会話文脈からパーソナライズされたエンジニアリング Wiki ホームを構築',
+    description: '技術ドキュメント、プロジェクト文脈、チャットや接続済みソースから、現在の作業ビューを備えた個人・チーム向けエンジニアリング Wiki ホームを構築します。',
+    useCases: [
+      '散らばった技術ドキュメントを統合し、Notion に開発者向けの Wiki ホームを作りたいとき'
+    ],
+    triggers: ['NotionにエンジニアリングWikiを作って', '技術ドキュメントを整理して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-knowledge-capture'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-build-my-engineering-wiki/SKILL.md'
+  },
+  {
+    id: 'notion-create-my-team-handbook',
+    title: 'チームハンドブック作成',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: '散在する業務手順やドキュメントを統合しチームハンドブックを Notion に構築',
+    description: '散在する業務手順、チーム資料、リクエスト、会話文脈を統合し、手順の探しやすさと担当者明記・リクエスト追跡を備えたチームハンドブックを作成します。',
+    useCases: [
+      'チームのオンボーディング手順や運用ルールを Notion のハンドブックへ体系化したいとき'
+    ],
+    triggers: ['Notionでチームハンドブックを作って', '業務手順書を体系化して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-build-my-engineering-wiki'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-create-my-team-handbook/SKILL.md'
+  },
+  {
+    id: 'notion-database-designer',
+    title: 'Notion データベース／トラッカー設計',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: '散在メモや定期業務から要件に合うトラッカー用 Notion DB ＆ビューを設計',
+    description: '散在するメモや定型業務をもとに、要件に適したプロパティ構成とビューを持つ Notion トラッカー（リクエスト管理・コンテンツ計画・チーム作業）を設計・改善します。',
+    useCases: [
+      '新しい管理用 Notion DB のフィールド設計やステータス・ビュー構成を決めたいとき'
+    ],
+    triggers: ['Notionのデータベースを設計して', 'タスク管理DBを改善して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-set-up-my-project'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-database-designer/SKILL.md'
+  },
+  {
+    id: 'notion-knowledge-capture',
+    title: '会話・メモの Notion ナレッジ記録',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: '会話やメモを Wiki・手順書・FAQ・決定記録・振り返りとして Notion へ保存',
+    description: '会話や提供されたメモの内容を整理し、Wiki ページ、How-to ガイド、FAQ、意思決定記録（ADR）、振り返りとして Notion に保存・更新します。',
+    useCases: [
+      'チャット内の重要な決定事項や解決手順をそのまま Notion のドキュメントへ残したいとき'
+    ],
+    triggers: ['この決定をNotionにまとめて', '手順書としてNotionへ保存して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-build-my-engineering-wiki'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-knowledge-capture/SKILL.md'
+  },
+  {
+    id: 'notion-meeting-prep',
+    title: '会議アジェンダ・事前資料＆議事整理',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'Notion 文脈と調査に基づきアジェンダ・事前資料・会議結果記録を作成',
+    description: 'Notion の文脈と関連調査をもとに、次回会議のアジェンダ、社内事前資料、意思決定ブリーフを作成し、会議後の結果反映まで支援します。',
+    useCases: [
+      '定例会議や意思決定ミーティングのアジェンダと事前共有資料を準備したいとき'
+    ],
+    triggers: ['次の会議のアジェンダをNotionで作って', '会議の事前資料を準備して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-knowledge-capture'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-meeting-prep/SKILL.md'
+  },
+  {
+    id: 'notion-research-documentation',
+    title: 'Notion 横断リサーチ＆統合レポート',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'Notion 内横断検索（＋外部調査）により引用付き比較レポート・調査資料を作成',
+    description: 'Notion 内の複数ソースを横断検索・統合し（必要に応じて外部調査も併用）、引用元付きの比較資料・要約ブリーフ・調査レポートを作成します。',
+    useCases: [
+      'Notion 内の過去ドキュメントを横断して調べ、比較表や統合レポートにまとめたいとき'
+    ],
+    triggers: ['Notion内を横断調査してレポートにして', '過去の関連ドキュメントを比較まとめて'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-knowledge-capture'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-research-documentation/SKILL.md'
+  },
+  {
+    id: 'notion-weekly-project-digest',
+    title: '週次プロジェクト進捗ダイジェスト',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'Notion 内のタスク・決定事項・ブロッカーの期間比較から根拠付き週報を作成',
+    description: 'Notion 上の対象期間のタスク、決定事項、ブロッカーの変化を比較し、根拠付きの週次プロジェクト／チーム進捗アップデートを生成します。',
+    useCases: [
+      '毎週の進捗報告向けに、Notion 上の更新内容から完了事項・課題を週報化したいとき'
+    ],
+    triggers: ['今週のプロジェクト週報をNotionから作って', '週次ダイジェストを出して'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['project-secretary', 'notion-set-up-my-project'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-weekly-project-digest/SKILL.md'
+  },
+  {
+    id: 'notion-plan-marketing-campaigns',
+    title: 'マーケティング施策・制作進行計画',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: 'キャンペーン企画・コンテンツ案・制作進行カレンダーを Notion で体系化',
+    description: 'キャンペーンブリーフ、コンテンツアイデア、制作進行タスクを Notion で構造化し、コンテンツカレンダーや制作管理を構築します。',
+    useCases: [
+      'アプリやゲームのリリース告知スケジュール・コンテンツ制作進行を Notion で管理したいとき'
+    ],
+    triggers: ['Notionでマーケティング計画を作って', 'コンテンツカレンダーを組んで'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-database-designer'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-plan-marketing-campaigns/SKILL.md'
+  },
+  {
+    id: 'notion-organize-my-semester',
+    title: '学期・学習スケジュール整理',
+    source: 'notion',
+    category: 'notion-ops',
+    invocation: 'direct',
+    summary: '講義ノート・シラバス・課題から学期全体の学習デスクを Notion に整理',
+    description: '講義ノート、シラバス、課題、チャット文脈を整理し、履修科目や今後の提出物が見つけやすい学期用 Notion ページを構築します。',
+    useCases: [
+      '新学期のシラバスや課題締切・講義メモを Notion にまとめて整理したいとき'
+    ],
+    triggers: ['今学期のNotion学習ページを整理して', 'シラバスから課題一覧を作って'],
+    deps: ['Notion MCP (notion_notion)'],
+    links: ['notion-database-designer'],
+    path: '~/.gemini/config/plugins/notion/skills/notion-organize-my-semester/SKILL.md'
+  },
+
+  // 7. Antigravity設定・拡張・プラグイン・Swarm管理 (12)
+  {
+    id: 'antigravity-guide',
+    title: 'Google Antigravity (AGY) 総合ガイド＆サイトマップ',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: 'AGY CLI / 2.0 / IDE / Python SDK / ショートカット / カスタマイズ全般の公式案内',
+    description: 'Google Antigravity（agy CLI、Antigravity 2.0、Antigravity IDE、Python SDK、スラッシュコマンド、キーバインド、各種カスタマイズ）の総合ガイド・クイックリファレンス・サイトマップです。',
+    useCases: [
+      'Antigravity自体の機能、CLIコマンド、IDE操作やショートカットを調べたいとき'
+    ],
+    triggers: ['Antigravityの使い方を教えて', 'agy CLIについて', 'AGYのキーバインドを知りたい'],
+    deps: ['Antigravity 本体'],
+    links: ['agy-customizations', 'plugin'],
+    path: '~/.gemini/antigravity/builtin/skills/antigravity_guide/SKILL.md'
+  },
+  {
+    id: 'agy-customizations',
+    title: 'Antigravity カスタマイズシステムガイド',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: 'スキル・ルール・プラグイン・フック・MCPの探索仕組み・優先順位・作成ガイド',
+    description: 'Antigravity Customization Systemの全体像（読み込み優先順位、探索ルート、仕組み）を解説し、スタンドアロンのスキル、ルール、プラグイン、フック、MCPサーバーの作成をガイドします。',
+    useCases: [
+      'ルールやスキルがどの優先順位で読み込まれるか確認したいとき',
+      'プラグイン化しない単体のルール・フック・MCP設定を作成したいとき'
+    ],
+    triggers: ['カスタム設定の優先順位は？', 'フックやルールの作り方', 'カスタマイズ仕組みを教えて'],
+    deps: ['Antigravity 設定機構'],
+    links: ['plugin', 'skill-creator'],
+    path: '~/.gemini/antigravity/builtin/skills/agy-customizations/SKILL.md'
+  },
+  {
+    id: 'find-skills',
+    title: '外部スキル検索・発見ガイド',
+    source: 'user',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: '目的に合うインストール可能な外部スキルを検索・発見し導入を支援',
+    description: '「〇〇はどうやってやる？」「〇〇用のスキルを探して」といった質問に対し、機能拡張に使えるインストール可能なスキルを発見・案内するスキルです。',
+    useCases: [
+      '自作する前に、目的に合う既存のスキルが公開・提供されていないか探したいとき'
+    ],
+    triggers: ['find a skill for ...', '〇〇できるスキルを探して', 'おすすめのスキルはある？'],
+    deps: ['なし'],
+    links: ['skill-creator', 'plugin'],
+    path: 'skills/find-skills/SKILL.md'
+  },
+  {
+    id: 'skill-creator',
+    title: 'スキル設計・eval評価・最適化スタジオ',
+    source: 'user',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: '新規スキル作成・既存スキル改修・evalベンチマーク・発火トリガー精度最適化',
+    description: '新しいスキルの新規作成、既存スキルの改善、evalを用いたテストと分散分析ベンチマーク、発火精度を上げるためのdescription最適化までを一貫して支援します。',
+    useCases: [
+      '自分の作業手順を新しいスキル（SKILL.md）として設計・作成したいとき',
+      '既存スキルの発火精度や出力品質をevalテストで測定・改善したいとき'
+    ],
+    triggers: ['新しいスキルを作りたい', '既存スキルを改善して', 'スキルのevalテストを実行して'],
+    deps: ['Python 3 + PyYAML'],
+    links: ['agy-customizations', 'find-skills'],
+    path: 'skills/skill-creator/SKILL.md'
+  },
+  {
+    id: 'plugin',
+    title: 'プラグイン管理・パッケージング',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: 'プラグイン（スキル・エージェント・MCP等一式）の有効化/無効化・導入・新規作成',
+    description: 'スキル・エージェント・ルール・MCPサーバー・フックを1単位に束ねたプラグインの有効化・無効化・インストール・アンインストール、および新規プラグインのパッケージ化を案内します。',
+    useCases: [
+      '無効化中のプラグイン（vercel-plugin等）を有効化・切替したいとき',
+      '複数のカスタマイズを配布可能な1つのプラグインへパッケージしたいとき'
+    ],
+    triggers: ['/plugin', 'プラグインを有効にしたい', '新しいプラグインを作りたい'],
+    deps: ['Antigravity プラグイン管理'],
+    links: ['agy-customizations', 'migrate-agent-settings'],
+    path: '~/.gemini/antigravity/builtin/skills/plugin/SKILL.md'
+  },
+  {
+    id: 'mcp-app-development',
+    title: 'MCP Apps 開発・デバッグガイド',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: '会話内・サイドペイン・サイドバーにUIを描画するMCP Appsの構築・テーマ設定・デバッグ',
+    description: 'ツール実行結果を会話内・サイドペイン・サイドバー全画面の対話UIとして描画するMCP Appsの構築、UI追加、テーマ調整、プラグイン化、表示不良のデバッグを支援します。',
+    useCases: [
+      'MCPサーバーのツール出力にインタラクティブな専用UIを付与したいとき',
+      'MCP Appが表示されない・レイアウトが崩れる原因を調査したいとき'
+    ],
+    triggers: ['MCP Appを作りたい', 'MCPツールにUIを付けたい', 'MCP Appをデバッグして'],
+    deps: ['MCP サーバー環境'],
+    links: ['plugin', 'ui-plugin-navigation'],
+    path: '~/.gemini/antigravity/builtin/skills/mcp-app-development/SKILL.md'
+  },
+  {
+    id: 'migrate-agent-settings',
+    title: '他エージェント設定のプラグイン移行',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: 'Claude Code / Codex / Cursor / Gemini CLI の設定一式をAntigravityプラグインへ移行',
+    description: 'Claude Code、Codex、Cursor、Gemini CLI等の他ツールにあるMCPサーバー・スキル・スラッシュコマンド・サブエージェント・指示ファイルを読み込み、1つの新しいAntigravityプラグインへ移行します。',
+    useCases: [
+      'CursorやClaude Codeで使っていた設定・コマンド・ルール資産をAntigravityへまとめて取り込みたいとき'
+    ],
+    triggers: ['Cursorの設定を移行したい', 'Claude Codeのスキルを取り込んで'],
+    deps: ['なし'],
+    links: ['plugin', 'migrate-workflows'],
+    path: '~/.gemini/antigravity/builtin/skills/migrate-agent-settings/SKILL.md'
+  },
+  {
+    id: 'migrate-workflows',
+    title: 'レガシーワークフローからスキルへの自動移行',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'direct',
+    summary: '旧形式ワークフローをスキャンしSKILL.mdへ変換＆旧ファイルを安全にアーカイブ',
+    description: 'グローバルおよびワークスペース設定に残存する旧形式のワークフローファイルを自動スキャンし、モダンなSKILL.md形式へ変換したうえで旧ファイルを安全にアーカイブします。',
+    useCases: [
+      '過去の古いワークフロー定義を最新のSKILL.md形式へ一括移行して整理したいとき'
+    ],
+    triggers: ['古いワークフローをスキルに移行して', 'レガシーワークフローを変換して'],
+    deps: ['なし'],
+    links: ['migrate-agent-settings', 'agy-customizations'],
+    path: '~/.gemini/antigravity/builtin/skills/migrate-workflows/SKILL.md'
+  },
+  {
+    id: 'conversations',
+    title: 'Conversations HTTP+JSON API 操作',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'auto',
+    summary: 'ローカルAntigravity会話をHTTP+JSONで作成・一覧・改名・ピン・タグ・アーカイブ・削除',
+    description: 'ローカルのAntigravity会話をHTTP+JSON経由でプログラム操作するためのスキルです（スラッシュコマンド無効）。新規会話作成、一覧・メタデータ取得、改名、アーカイブ、ピン留め、スター、タグ付け、削除に対応します。',
+    useCases: [
+      '会話一覧の取得や現在・過去の会話の改名・ピン留め・アーカイブを指示やスクリプトで自動化したいとき',
+      'サブエージェント以外の自動化から別会話を起動・参照したいとき'
+    ],
+    triggers: ['会話一覧を見せて', 'この会話をリネームして', '古い会話をアーカイブして'],
+    deps: ['Antigravity Conversations HTTP API'],
+    links: ['automation'],
+    path: '~/.gemini/antigravity/builtin/skills/conversations/SKILL.md'
+  },
+  {
+    id: 'ui-plugin-navigation',
+    title: 'UI プラグインパネル案内',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'auto',
+    summary: '作業に役立つUIプラグインパネルを検出し、サイドペイン開閉用ワンクリックピルを提示',
+    description: '現在のタスクに関連するUIプラグインのパネルを検出し、チャット上にワンクリックでサイドペインを開閉できるピル（ショートカット）を提示するスキルです（スラッシュコマンド無効）。',
+    useCases: [
+      '新しいUIプラグインペインを有効化した直後や、専用パネルを開くと作業しやすい場面で自動参照'
+    ],
+    triggers: ['（文脈に応じてエージェントが自動参照）'],
+    deps: ['UI プラグインペイン'],
+    links: ['mcp-app-development', 'plugin'],
+    path: '~/.gemini/antigravity/builtin/skills/ui-plugin-navigation/SKILL.md'
+  },
+  {
+    id: 'swarm_pane',
+    title: 'Swarm UI Overview 記述ガイド',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'internal',
+    summary: '/swarm コーディネーター専用：Overviewペインに目標・作業グループ・時系列を表示',
+    description: 'アクティブな/swarmセッションのコーディネーター専用スキルです（スラッシュコマンド無効）。Swarm UIのOverviewに全体の目標、作業グループ、スクリーンショット時系列を表示するための記述方法を定義します。',
+    useCases: [
+      '/swarm セッションで最初のワーカーを追加・指示する前にコーディネーターが参照（通常会話では不使用）'
+    ],
+    triggers: ['（/swarm コーディネーター内部専用）'],
+    deps: ['Antigravity /swarm'],
+    links: ['swarm_monitor'],
+    path: '~/.gemini/antigravity/builtin/skills/swarm_pane/SKILL.md'
+  },
+  {
+    id: 'swarm_monitor',
+    title: 'Swarm 停滞監視ワーカーガイド',
+    source: 'builtin',
+    category: 'agy-system',
+    invocation: 'internal',
+    summary: '/swarm 監視役ワーカー専用：タイマーで全体の停滞を検知し復帰を促す',
+    description: '/swarmにおいて監視役（monitor）としてブリーフされたワーカー専用スキルです（スラッシュコマンド無効）。タイマーでスウォーム全体の停滞を定期確認し、解消できるメンバーを呼び出して進行を復旧させます。',
+    useCases: [
+      '/swarm セッションの監視ワーカーのみが参照（コーディネーター・他ワーカー・通常会話では不使用）'
+    ],
+    triggers: ['（/swarm 監視ワーカー内部専用）'],
+    deps: ['Antigravity /swarm'],
+    links: ['swarm_pane'],
+    path: '~/.gemini/antigravity/builtin/skills/swarm_monitor/SKILL.md'
+  }
+];
+
+const state = {
+  query: '',
+  source: 'all',
+  category: 'all',
+  invocation: 'all',
+  view: 'cards'
+};
+
+const el = {
+  sidebarCount: document.getElementById('sidebarCount'),
+  searchInput: document.getElementById('searchInput'),
+  sourceFilters: document.getElementById('sourceFilters'),
+  categoryFilters: document.getElementById('categoryFilters'),
+  invocationFilters: document.getElementById('invocationFilters'),
+  catalogContainer: document.getElementById('catalogContainer'),
+  statusLeft: document.getElementById('statusLeft'),
+  resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+  mobileToggle: document.getElementById('mobileToggle'),
+  sidebarControls: document.getElementById('sidebarControls'),
+  toggleCompareBtn: document.getElementById('toggleCompareBtn'),
+  toggleFlowBtn: document.getElementById('toggleFlowBtn'),
+  comparePanel: document.getElementById('comparePanel'),
+  flowPanel: document.getElementById('flowPanel'),
+  toast: document.getElementById('toast')
+};
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getSourceLabel(id) {
+  const found = SOURCES.find(s => s.id === id);
+  return found ? found.label.replace(/\s*\(\d+\)$/, '') : id;
+}
+
+function getCategoryLabel(id) {
+  const found = CATEGORIES.find(c => c.id === id);
+  return found ? found.label : id;
+}
+
+function getInvocationLabel(id) {
+  const found = INVOCATIONS.find(i => i.id === id);
+  return found ? found.label : id;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove('show'), 1800);
+}
+
+async function copyText(text, label) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast(`${label}をコピーしました: ${text}`);
+  } catch (e) {
+    showToast('コピーに失敗しました');
+  }
+}
+
+function matchesQuery(skill, q) {
+  if (!q) return true;
+  const hay = [
+    skill.id, skill.title, skill.summary, skill.description,
+    skill.source, getSourceLabel(skill.source), getCategoryLabel(skill.category),
+    skill.path, ...skill.useCases, ...skill.triggers, ...skill.deps, ...skill.links
+  ].join(' ').toLowerCase();
+  return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+}
+
+function getFilteredSkills() {
+  const q = state.query.trim().toLowerCase();
+  return SKILLS.filter(s => {
+    if (state.source !== 'all' && s.source !== state.source) return false;
+    if (state.category !== 'all' && s.category !== state.category) return false;
+    if (state.invocation !== 'all' && s.invocation !== state.invocation) return false;
+    if (!matchesQuery(s, q)) return false;
+    return true;
+  });
+}
+
+function renderFilterButtons() {
+  const srcItems = [{ id: 'all', label: 'すべて', count: SKILLS.length }].concat(
+    SOURCES.map(src => ({
+      id: src.id,
+      label: getSourceLabel(src.id),
+      count: SKILLS.filter(s => s.source === src.id).length
+    }))
+  );
+  el.sourceFilters.innerHTML = srcItems.map(item => `
+    <button type="button" class="filter-btn ${state.source === item.id ? 'active' : ''}" data-filter-type="source" data-value="${escapeHtml(item.id)}">
+      <span class="filter-btn-text">${escapeHtml(item.label)}</span>
+      <span class="filter-count">${item.count}</span>
+    </button>
+  `).join('');
+
+  const catItems = [{ id: 'all', label: 'すべてのカテゴリ', count: SKILLS.length }].concat(
+    CATEGORIES.map(cat => ({
+      id: cat.id,
+      label: cat.label,
+      count: SKILLS.filter(s => s.category === cat.id).length
+    }))
+  );
+  el.categoryFilters.innerHTML = catItems.map(item => `
+    <button type="button" class="filter-btn ${state.category === item.id ? 'active' : ''}" data-filter-type="category" data-value="${escapeHtml(item.id)}">
+      <span class="filter-btn-text">${escapeHtml(item.label)}</span>
+      <span class="filter-count">${item.count}</span>
+    </button>
+  `).join('');
+
+  const invItems = [{ id: 'all', label: 'すべて', count: SKILLS.length }].concat(
+    INVOCATIONS.map(inv => ({
+      id: inv.id,
+      label: inv.label,
+      count: SKILLS.filter(s => s.invocation === inv.id).length
+    }))
+  );
+  el.invocationFilters.innerHTML = invItems.map(item => `
+    <button type="button" class="filter-btn ${state.invocation === item.id ? 'active' : ''}" data-filter-type="invocation" data-value="${escapeHtml(item.id)}">
+      <span class="filter-btn-text">${escapeHtml(item.label)}</span>
+      <span class="filter-count">${item.count}</span>
+    </button>
+  `).join('');
+}
+
+function renderStatusBar(filtered) {
+  el.sidebarCount.textContent = `${filtered.length} / ${SKILLS.length} 件`;
+  const chips = [];
+  if (state.source !== 'all') chips.push(`<span class="active-chip">提供元: ${escapeHtml(getSourceLabel(state.source))}</span>`);
+  if (state.category !== 'all') chips.push(`<span class="active-chip">カテゴリ: ${escapeHtml(getCategoryLabel(state.category))}</span>`);
+  if (state.invocation !== 'all') chips.push(`<span class="active-chip">種別: ${escapeHtml(getInvocationLabel(state.invocation))}</span>`);
+  if (state.query.trim()) chips.push(`<span class="active-chip">検索: "${escapeHtml(state.query.trim())}"</span>`);
+  el.statusLeft.innerHTML = `<span>表示中: <strong>${filtered.length}</strong> / ${SKILLS.length} 件</span>` + chips.join('');
+}
+
+function renderCardHtml(skill) {
+  const invBadge = skill.invocation === 'auto'
+    ? '<span class="badge badge-auto">自動・API系</span>'
+    : (skill.invocation === 'internal' ? '<span class="badge badge-internal">/swarm内部専用</span>' : '');
+
+  const useCasesHtml = skill.useCases.map(u => `<li>${escapeHtml(u)}</li>`).join('');
+  const triggersHtml = skill.triggers.map(t => {
+    const isClickable = !t.startsWith('（');
+    if (!isClickable) return `<span class="trigger-chip" style="cursor:default; color:var(--text-muted);">${escapeHtml(t)}</span>`;
+    return `<button type="button" class="trigger-chip" data-copy-trigger="${escapeHtml(t)}" title="クリックでコピー">${escapeHtml(t)}</button>`;
+  }).join('');
+
+  const depsHtml = skill.deps && skill.deps.length > 0 ? `
+    <div>
+      <div class="sub-label">外部依存・ランタイム</div>
+      <div class="chip-row">${skill.deps.map(d => `<span class="dep-chip">${escapeHtml(d)}</span>`).join('')}</div>
+    </div>
+  ` : '';
+
+  const linksHtml = skill.links.length > 0 ? `
+    <div>
+      <div class="sub-label">連携・関連スキル（クリックで移動）</div>
+      <div class="chip-row">${skill.links.map(l => `<button type="button" class="link-chip" data-jump-skill="${escapeHtml(l)}">${escapeHtml(l)}</button>`).join('')}</div>
+    </div>
+  ` : '';
+
+  return `
+    <article class="skill-card" id="skill-${escapeHtml(skill.id)}" data-skill-id="${escapeHtml(skill.id)}">
+      <div class="card-head">
+        <span class="skill-id">${escapeHtml(skill.id)}</span>
+        <div class="badge-row">
+          <span class="badge badge-${escapeHtml(skill.source)}">${escapeHtml(getSourceLabel(skill.source))}</span>
+          ${invBadge}
+        </div>
+      </div>
+      <h4 class="skill-title">${escapeHtml(skill.title)}</h4>
+      <p class="skill-desc">${escapeHtml(skill.description)}</p>
+      <div class="usecase-block">
+        <div class="sub-label">利用する場面</div>
+        <ul class="usecase-list">${useCasesHtml}</ul>
+      </div>
+      <div>
+        <div class="sub-label">トリガー例 / コマンド（クリックでコピー）</div>
+        <div class="chip-row">${triggersHtml}</div>
+      </div>
+      ${depsHtml}
+      ${linksHtml}
+      <div class="card-foot">
+        <span class="path-text" title="${escapeHtml(skill.path)}">${escapeHtml(skill.path)}</span>
+        <button type="button" class="copy-path-btn" data-copy-path="${escapeHtml(skill.path)}">パスをコピー</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderCardsView(filtered) {
+  if (filtered.length === 0) {
+    el.catalogContainer.innerHTML = `
+      <div class="empty-state">
+        <p style="margin:0 0 10px; font-weight:700; color:var(--text-primary);">条件に一致するスキルが見つかりませんでした</p>
+        <p style="margin:0; font-size:12.5px;">検索キーワードや提供元・カテゴリフィルタをリセットして再表示できます。</p>
+      </div>
+    `;
+    return;
+  }
+
+  const sections = CATEGORIES.map(cat => {
+    const items = filtered.filter(s => s.category === cat.id);
+    if (items.length === 0) return '';
+    return `
+      <section class="category-section" aria-label="${escapeHtml(cat.label)}">
+        <div class="category-header">
+          <h3 class="category-title">${escapeHtml(cat.label)}</h3>
+          <span class="category-count">${items.length} 件</span>
+        </div>
+        <div class="card-grid">${items.map(renderCardHtml).join('')}</div>
+      </section>
+    `;
+  }).join('');
+
+  el.catalogContainer.innerHTML = sections;
+}
+
+function renderTableView(filtered) {
+  if (filtered.length === 0) {
+    renderCardsView(filtered);
+    return;
+  }
+  const rows = filtered.map(s => `
+    <tr id="skill-${escapeHtml(s.id)}">
+      <td>
+        <div class="mono" style="font-weight:700; color:var(--text-primary);">${escapeHtml(s.id)}</div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(s.title)}</div>
+      </td>
+      <td><span class="badge badge-${escapeHtml(s.source)}">${escapeHtml(getSourceLabel(s.source))}</span></td>
+      <td style="white-space:nowrap;">${escapeHtml(getCategoryLabel(s.category).replace(/^\d+\.\s*/, ''))}</td>
+      <td>${escapeHtml(s.summary)}</td>
+      <td>${(s.deps || []).map(d => `<code style="display:inline-block; background:var(--bg-subtle); padding:1px 5px; border-radius:4px; margin:1px 2px 1px 0; font-size:11px;">${escapeHtml(d)}</code>`).join('')}</td>
+      <td>${s.triggers.slice(0, 3).map(t => `<code style="display:inline-block; background:var(--bg-subtle); padding:1px 5px; border-radius:4px; margin:1px 2px 1px 0; font-size:11px;">${escapeHtml(t)}</code>`).join('')}</td>
+    </tr>
+  `).join('');
+
+  el.catalogContainer.innerHTML = `
+    <div class="table-wrap">
+      <table class="skill-table">
+        <thead>
+          <tr>
+            <th>スキル名 / 和名</th>
+            <th>提供元</th>
+            <th>カテゴリ</th>
+            <th>概要</th>
+            <th>外部依存</th>
+            <th>トリガー例</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function render() {
+  renderFilterButtons();
+  const filtered = getFilteredSkills();
+  renderStatusBar(filtered);
+  if (state.view === 'cards') {
+    renderCardsView(filtered);
+  } else {
+    renderTableView(filtered);
+  }
+}
+
+function jumpToSkill(skillId) {
+  const target = SKILLS.find(s => s.id === skillId);
+  if (!target) return;
+  const currentlyVisible = getFilteredSkills().some(s => s.id === skillId);
+  if (!currentlyVisible || state.view !== 'cards') {
+    state.query = '';
+    state.source = 'all';
+    state.category = 'all';
+    state.invocation = 'all';
+    state.view = 'cards';
+    el.searchInput.value = '';
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'cards'));
+    render();
+  }
+  requestAnimationFrame(() => {
+    const card = document.getElementById(`skill-${skillId}`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('highlighted');
+    setTimeout(() => card.classList.remove('highlighted'), 2000);
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const filterBtn = e.target.closest('.filter-btn');
+  if (filterBtn) {
+    state[filterBtn.dataset.filterType] = filterBtn.dataset.value;
+    render();
+    return;
+  }
+  const segBtn = e.target.closest('.seg-btn');
+  if (segBtn) {
+    state.view = segBtn.dataset.view;
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === segBtn));
+    render();
+    return;
+  }
+  const trigBtn = e.target.closest('[data-copy-trigger]');
+  if (trigBtn) {
+    copyText(trigBtn.dataset.copyTrigger, 'トリガー');
+    return;
+  }
+  const pathBtn = e.target.closest('[data-copy-path]');
+  if (pathBtn) {
+    copyText(pathBtn.dataset.copyPath, 'パス');
+    return;
+  }
+  const jumpBtn = e.target.closest('[data-jump-skill]');
+  if (jumpBtn) {
+    jumpToSkill(jumpBtn.dataset.jumpSkill);
+    return;
+  }
+});
+
+el.searchInput.addEventListener('input', (e) => {
+  state.query = e.target.value;
+  render();
+});
+
+el.resetFiltersBtn.addEventListener('click', () => {
+  state.query = '';
+  state.source = 'all';
+  state.category = 'all';
+  state.invocation = 'all';
+  el.searchInput.value = '';
+  render();
+});
+
+el.mobileToggle.addEventListener('click', () => {
+  const isOpen = el.sidebarControls.classList.toggle('open');
+  el.mobileToggle.setAttribute('aria-expanded', String(isOpen));
+  el.mobileToggle.textContent = isOpen ? '検索・絞り込みパネルを閉じる' : '検索・絞り込みパネルを開く';
+});
+
+function setupAccordion(btn, panel) {
+  btn.addEventListener('click', () => {
+    const isOpen = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+setupAccordion(el.toggleCompareBtn, el.comparePanel);
+setupAccordion(el.toggleFlowBtn, el.flowPanel);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== el.searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    el.searchInput.focus();
+  } else if (e.key === 'Escape' && (document.activeElement === el.searchInput || state.query)) {
+    state.query = '';
+    el.searchInput.value = '';
+    el.searchInput.blur();
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

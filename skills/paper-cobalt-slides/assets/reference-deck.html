@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>revealjs-presenter — スライドを「作る」から「頼む」へ</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Design tokens
+   紙: 青みのある冷たい白 / 墨: ほぼ黒の紺 / 差し色: コバルト1色のみ
+   見出し: Dela Gothic One（極太の和文） / 本文: Zen Kaku Gothic New
+   プロンプト・ファイル名のみ IBM Plex Mono
+   ============================================================ */
+:root{
+  --paper:#f2f3f6;
+  --sheet:#ffffff;
+  --ink:#12141f;
+  --ink-2:#4a4f63;
+  --ink-3:#9097aa;
+  --rule:#d5d8e1;
+  --cobalt:#2340ff;
+  --cobalt-wash:#e3e8ff;
+  --display:'Dela Gothic One','Zen Kaku Gothic New',sans-serif;
+  --body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+html,body{margin:0;background:var(--paper);}
+.reveal{font-family:var(--body);color:var(--ink);font-size:30px;font-weight:500;}
+.reveal .slides{text-align:left;}
+.reveal .slides>section{
+  box-sizing:border-box;width:100%;height:100%;
+  padding:96px 120px 110px;
+  background:var(--paper);
+}
+.reveal h1,.reveal h2,.reveal h3{
+  font-family:var(--display);font-weight:400;color:var(--ink);
+  text-transform:none;letter-spacing:0;margin:0;line-height:1.25;
+}
+.reveal h2{font-size:62px;}
+.reveal h3{font-size:36px;line-height:1.35;}
+.reveal p{margin:0;line-height:1.75;color:var(--ink-2);font-size:30px;}
+.reveal b,.reveal strong{font-weight:900;color:var(--ink);}
+.reveal .slide-number{
+  background:none;color:var(--ink-3);font-family:var(--mono);
+  font-size:20px;right:48px;bottom:36px;
+}
+.mono{font-family:var(--mono);}
+.note{font-size:22px;color:var(--ink-3);line-height:1.6;}
+
+/* ---- 共通パーツ ---- */
+.sheet{background:var(--sheet);border:2px solid var(--ink);position:relative;}
+.hardshadow{box-shadow:10px 10px 0 var(--ink);}
+.row{display:flex;}
+.cobalt{color:var(--cobalt);}
+
+/* ============================================================
+   S1  問いかけ + 「整列する」ワンモーメント
+   ============================================================ */
+.s1{display:grid;grid-template-columns:1fr 820px;gap:70px;align-items:center;height:100%;}
+.s1 h1{font-size:92px;line-height:1.28;}
+.s1 .sub{margin-top:44px;font-size:28px;color:var(--ink-2);border-left:6px solid var(--cobalt);padding-left:22px;}
+.s1 .sub b{font-family:var(--mono);font-weight:600;font-size:26px;}
+
+.mock1{width:780px;height:440px;transform:rotate(-1.5deg);}
+.mock1 .bar{height:34px;border-bottom:2px solid var(--ink);display:flex;gap:8px;align-items:center;padding:0 14px;}
+.mock1 .bar i{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;display:block;}
+.mock1 .el{position:absolute;background:var(--cobalt-wash);border:2px solid var(--cobalt);}
+.mock1 .el.t{left:60px;top:78px;width:400px;height:54px;background:var(--ink);border-color:var(--ink);}
+.mock1 .el.b1{left:60px;top:170px;width:330px;height:150px;}
+.mock1 .el.b2{left:420px;top:170px;width:290px;height:150px;}
+.mock1 .el.f{left:60px;top:352px;width:650px;height:12px;background:var(--rule);border-color:var(--rule);}
+.mock1 .guide{position:absolute;background:var(--cobalt);opacity:0;}
+.mock1 .guide.v{top:34px;bottom:0;width:2px;}
+.mock1 .guide.h{left:0;right:0;height:2px;}
+.mock1 .dim{position:absolute;font-family:var(--mono);font-size:17px;color:var(--cobalt);font-weight:600;opacity:0;}
+
+/* 動き: スライドが現れた時に1回だけ、ずれた要素が揃う */
+@keyframes snapT{from{transform:translate(70px,-26px) rotate(3deg);}to{transform:none;}}
+@keyframes snapA{from{transform:translate(-30px,40px) rotate(-5deg);}to{transform:none;}}
+@keyframes snapB{from{transform:translate(46px,-34px) rotate(4deg) scale(1.08);}to{transform:none;}}
+@keyframes snapF{from{transform:translate(0,26px) scaleX(.6);}to{transform:none;}}
+@keyframes fadeGuide{0%{opacity:0;}30%{opacity:.9;}100%{opacity:0;}}
+.present .mock1 .t {animation:snapT .7s .9s cubic-bezier(.2,.9,.3,1.15) backwards;}
+.present .mock1 .b1{animation:snapA .7s 1.1s cubic-bezier(.2,.9,.3,1.15) backwards;}
+.present .mock1 .b2{animation:snapB .7s 1.3s cubic-bezier(.2,.9,.3,1.15) backwards;}
+.present .mock1 .f {animation:snapF .7s 1.5s cubic-bezier(.2,.9,.3,1.15) backwards;}
+.present .mock1 .guide{animation:fadeGuide 1.4s 1.9s ease-out both;}
+.present .mock1 .dim{animation:fadeGuide 1.4s 1.9s ease-out both;}
+
+/* ============================================================
+   S2  従来の道のり: 幅 = かかる時間
+   ============================================================ */
+.s2 h2{max-width:1400px;}
+.track{margin-top:70px;display:flex;height:150px;border:2px solid var(--ink);background:var(--sheet);}
+.seg{display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;box-sizing:border-box;border-right:2px solid var(--ink);}
+.seg:last-child{border-right:none;}
+.seg .m{font-family:var(--mono);font-size:22px;font-weight:600;}
+.seg .n{font-size:24px;font-weight:700;line-height:1.3;}
+.seg.think{background:var(--cobalt);color:#fff;}
+.seg.think .n,.seg.think .m{color:#fff;}
+.seg.grind{background:repeating-linear-gradient(135deg,var(--sheet) 0 12px,#e9ebf1 12px 24px);}
+.legend{display:flex;gap:56px;margin-top:34px;align-items:flex-start;}
+.legend>div{max-width:560px;}
+.legend .k{display:inline-block;width:26px;height:26px;border:2px solid var(--ink);vertical-align:-5px;margin-right:12px;}
+.legend .k.c{background:var(--cobalt);border-color:var(--cobalt);}
+.legend .k.h{background:repeating-linear-gradient(135deg,var(--sheet) 0 5px,#c9cdd8 5px 10px);}
+.legend p{font-size:27px;}
+
+/* ============================================================
+   S3  環境が変わると崩れる
+   ============================================================ */
+.s3{display:grid;grid-template-columns:1fr 1fr;gap:80px;height:100%;align-content:start;}
+.s3 .head{grid-column:1/-1;}
+.s3 .head h2{max-width:1500px;}
+.cmp{display:flex;flex-direction:column;gap:22px;}
+.cmp .cap{font-weight:900;font-size:28px;}
+.cmp .cap span{font-weight:500;color:var(--ink-3);font-size:23px;margin-left:12px;}
+.mini{width:100%;aspect-ratio:16/9;overflow:hidden;}
+.mini .ti{position:absolute;left:7%;top:12%;font-size:34px;font-family:var(--display);}
+.mini .tx{position:absolute;left:7%;top:36%;width:50%;font-size:21px;line-height:1.55;color:var(--ink-2);}
+.mini .bx{position:absolute;right:7%;top:30%;width:28%;height:46%;background:var(--cobalt-wash);border:2px solid var(--cobalt);}
+.mini.broken .ti{font-family:'Times New Roman',serif;font-weight:700;font-size:40px;top:10%;white-space:nowrap;left:3%;}
+.mini.broken .tx{width:72%;font-family:'Courier New',monospace;font-size:24px;top:38%;}
+.mini.broken .bx{right:-6%;top:44%;width:36%;}
+.mini.broken::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(18,20,31,.05) 22px 24px);}
+.files{margin-top:6px;font-family:var(--mono);font-size:21px;color:var(--ink-3);line-height:1.9;}
+.files s{text-decoration-thickness:2px;}
+
+/* ============================================================
+   S4  revealjs-presenter とは: 入力 → スキル → 出力
+   ============================================================ */
+.s4 h2{max-width:1500px;}
+.flow{display:grid;grid-template-columns:1fr 90px 1.15fr 90px 1fr;align-items:center;margin-top:76px;}
+.node{padding:30px 32px;min-height:230px;box-sizing:border-box;}
+.node .lab{font-weight:900;font-size:28px;margin-bottom:14px;}
+.node p{font-size:23px;line-height:1.65;}
+.node.mid{background:var(--ink);border-color:var(--ink);}
+.node.mid .lab{color:#fff;}
+.node.mid p{color:#bcc2d6;}
+.node.mid .mono{color:#8fa0ff;font-size:21px;}
+.arrow{height:4px;background:var(--ink);position:relative;}
+.arrow::after{content:'';position:absolute;right:-2px;top:-9px;border-left:20px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;}
+.facts{display:flex;gap:70px;margin-top:62px;padding-top:30px;border-top:2px solid var(--ink);}
+.facts div{font-size:24px;color:var(--ink-2);}
+.facts b{display:block;font-family:var(--mono);font-size:30px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+
+/* ============================================================
+   S5  実演: 依頼 → 生成
+   ============================================================ */
+.s5{display:grid;grid-template-columns:900px 1fr;gap:72px;height:100%;align-items:center;}
+.s5 h2{font-size:54px;}
+.s5 .lead{margin-top:30px;font-size:27px;}
+.chat{background:var(--sheet);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);}
+.chat .top{padding:12px 20px;border-bottom:2px solid var(--ink);font-family:var(--mono);font-size:19px;color:var(--ink-3);}
+.chat .u{margin:26px 26px 0 90px;padding:22px 26px;background:var(--cobalt);color:#fff;font-size:25px;line-height:1.7;font-weight:500;}
+.chat .a{margin:22px 90px 28px 26px;padding:6px 0;}
+.chat .a li{list-style:none;font-size:24px;line-height:1.5;padding:7px 0 7px 44px;position:relative;color:var(--ink);}
+.chat .a li::before{content:'';position:absolute;left:6px;top:15px;width:16px;height:9px;border-left:4px solid var(--cobalt);border-bottom:4px solid var(--cobalt);transform:rotate(-45deg);}
+.chat .a li .mono{font-size:21px;background:var(--cobalt-wash);padding:1px 8px;}
+.chat .a ul{margin:0;padding:0;}
+.strip{display:flex;gap:12px;margin:0 26px 28px;}
+.strip i{display:block;flex:1;aspect-ratio:16/9;background:var(--paper);border:2px solid var(--ink);position:relative;}
+.strip i::before{content:'';position:absolute;left:12%;top:20%;width:46%;height:14%;background:var(--ink);}
+.strip i::after{content:'';position:absolute;left:12%;top:48%;width:70%;height:8%;background:var(--rule);box-shadow:0 18px 0 var(--rule);}
+.strip i:nth-child(odd)::before{background:var(--cobalt);}
+
+/* ============================================================
+   S6  スキルの中身
+   ============================================================ */
+.s6{display:grid;grid-template-columns:640px 1fr;gap:90px;height:100%;align-content:start;}
+.s6 .head{grid-column:1/-1;}
+.tree{font-family:var(--mono);font-size:26px;line-height:2.05;background:var(--ink);color:#d9ddec;padding:34px 40px;}
+.tree .d{color:#8fa0ff;}
+.tree .f{color:#fff;}
+.tree .c{color:#7d849c;font-size:21px;margin-left:12px;}
+.rules{display:flex;flex-direction:column;gap:0;}
+.rule{padding:24px 0;border-top:2px solid var(--ink);}
+.rule:last-child{border-bottom:2px solid var(--ink);}
+.rule h3{font-size:31px;margin-bottom:8px;}
+.rule p{font-size:24px;line-height:1.65;}
+
+/* ============================================================
+   S7  便利な点（重さの違う3点）
+   ============================================================ */
+.s7{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:0 90px;height:100%;align-content:start;}
+.s7 .head{grid-column:1/-1;margin-bottom:56px;}
+.s7 .big{grid-row:2/4;background:var(--cobalt);color:#fff;padding:54px 56px;display:flex;flex-direction:column;justify-content:space-between;}
+.s7 .big h3{color:#fff;font-size:58px;line-height:1.3;}
+.s7 .big p{color:#d6dcff;font-size:27px;margin-top:28px;}
+.s7 .small{padding:6px 0 30px;}
+.s7 .small+.small{padding-top:30px;border-top:2px solid var(--ink);}
+.s7 .small h3{font-size:34px;margin-bottom:10px;}
+.s7 .small p{font-size:25px;line-height:1.65;}
+
+/* ============================================================
+   S8  所要時間の比較
+   ============================================================ */
+.s8 .bars{margin-top:58px;display:flex;flex-direction:column;gap:34px;}
+.bl{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:30px;}
+.bl .who{font-weight:900;font-size:28px;line-height:1.35;}
+.bl .who span{display:block;font-weight:500;color:var(--ink-3);font-size:22px;}
+.bl .lane{height:84px;position:relative;}
+.bl .fill{height:100%;display:flex;align-items:center;padding-left:24px;box-sizing:border-box;font-family:var(--mono);font-weight:600;font-size:27px;}
+.bl .fill.old{width:100%;background:repeating-linear-gradient(135deg,var(--sheet) 0 12px,#e9ebf1 12px 24px);border:2px solid var(--ink);}
+.bl .fill.new{width:11%;background:var(--cobalt);color:#fff;white-space:nowrap;border:2px solid var(--cobalt);}
+.bl .after{position:absolute;left:calc(11% + 20px);top:50%;transform:translateY(-50%);font-size:24px;color:var(--ink-2);white-space:nowrap;}
+.s8 .diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:2px solid var(--ink);}
+.s8 .diffs div{padding:26px 36px 0 0;font-size:24px;line-height:1.6;color:var(--ink-2);}
+.s8 .diffs b{display:block;font-size:28px;margin-bottom:6px;}
+
+/* ============================================================
+   S9  結び
+   ============================================================ */
+.s9{display:grid;grid-template-columns:1fr;height:100%;align-content:space-between;}
+.s9 h1{font-size:118px;line-height:1.25;}
+.s9 .lead{font-size:30px;margin-top:40px;max-width:1200px;}
+.try{display:flex;align-items:stretch;border:2px solid var(--ink);background:var(--sheet);max-width:1500px;}
+.try .l{background:var(--ink);color:#fff;padding:26px 34px;font-weight:900;font-size:26px;display:flex;align-items:center;white-space:nowrap;}
+.try .r{padding:26px 38px;font-family:var(--mono);font-size:25px;font-weight:500;color:var(--ink);display:flex;align-items:center;line-height:1.6;}
+.keys{margin-top:22px;font-family:var(--mono);font-size:21px;color:var(--ink-3);}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ================= 1: 問いかけ ================= -->
+<section>
+  <div class="s1">
+    <div>
+      <h1>プレゼン資料づくり、<br>大変じゃないですか？</h1>
+      <p class="sub">AIスキル <b>revealjs-presenter</b> の紹介</p>
+    </div>
+    <div class="sheet hardshadow mock1">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="el t"></div>
+      <div class="el b1"></div>
+      <div class="el b2"></div>
+      <div class="el f"></div>
+      <div class="guide v" style="left:60px"></div>
+      <div class="guide v" style="left:420px"></div>
+      <div class="guide h" style="top:170px"></div>
+      <div class="dim" style="left:68px;top:140px">24px</div>
+      <div class="dim" style="left:392px;top:236px">30px</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2: 従来の流れ ================= -->
+<section>
+  <div class="s2">
+    <h2>完成までの道のりの大半は、<br>「中身」を考える時間ではない。</h2>
+    <div class="track">
+      <div class="seg think" style="width:12.5%"><span class="m">40分</span><span class="n">アイデア整理</span></div>
+      <div class="seg think" style="width:9.4%"><span class="m">30分</span><span class="n">骨子</span></div>
+      <div class="seg grind" style="width:37.5%"><span class="m">120分</span><span class="n">スライドへ配置していく</span></div>
+      <div class="seg grind" style="width:28.1%"><span class="m">90分</span><span class="n">見た目を整える</span></div>
+      <div class="seg grind" style="width:12.5%"><span class="m">40分</span><span class="n">崩れ直し</span></div>
+    </div>
+    <div class="legend">
+      <div><span class="k c"></span><p style="display:inline;">伝えたい内容を考える時間</p></div>
+      <div><span class="k h"></span><p style="display:inline;">位置・サイズ・色・フォントをそろえる時間</p></div>
+    </div>
+    <p class="note" style="margin-top:40px;">※ 1本のプレゼンを作る際の一般的な作業配分のイメージです（合計320分の例）。</p>
+  </div>
+</section>
+
+<!-- ================= 3: 崩れる ================= -->
+<section>
+  <div class="s3">
+    <div class="head"><h2>苦労して作っても、別のPCで開くと崩れる。</h2></div>
+
+    <div class="cmp">
+      <div class="cap">自分のPC<span>作ったとき</span></div>
+      <div class="sheet mini hardshadow">
+        <div class="ti">新サービスのご紹介</div>
+        <div class="tx">使い方はシンプル。メモを渡すだけで、構成と見た目が整います。</div>
+        <div class="bx"></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="cap">会場のPC<span>発表当日</span></div>
+      <div class="sheet mini broken hardshadow">
+        <div class="ti">新サービスのご紹介</div>
+        <div class="tx">使い方はシンプル。メモを渡すだけで、構成と見た目が整います。</div>
+        <div class="bx"></div>
+      </div>
+    </div>
+
+    <div class="files" style="grid-column:1/-1;">
+      <s>企画書_v2.pptx</s>　<s>企画書_v2_修正.pptx</s>　<s>企画書_v2_修正_最終.pptx</s>　企画書_v2_修正_最終_本当に最終.pptx
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4: スキルとは ================= -->
+<section>
+  <div class="s4">
+    <h2>revealjs-presenter は、<br>「頼むと、1枚のHTMLで返ってくる」スキル。</h2>
+    <div class="flow">
+      <div class="sheet node">
+        <div class="lab">あなたが渡すもの</div>
+        <p>箇条書きのメモ、企画書、話したい順序。文章でも構いません。</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="sheet node mid">
+        <div class="lab">スキル（設計ルール集）</div>
+        <p>配色・文字サイズ・1枚あたりの文字数・レイアウトの決まりをAIに教える。</p>
+        <p class="mono" style="margin-top:12px;">SKILL.md + themes/</p>
+      </div>
+      <div class="arrow"></div>
+      <div class="sheet node">
+        <div class="lab">返ってくるもの</div>
+        <p>ブラウザで開けば、そのまま発表できる Reveal.js のスライド。</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>Reveal.js 4.6.1</b>CDNから読み込み</div>
+      <div><b>1920×1080</b>どの画面でも自動拡縮</div>
+      <div><b>HTML 1ファイル</b>インストール・ビルド不要</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5: 実演 ================= -->
+<section>
+  <div class="s5">
+    <div class="chat">
+      <div class="top">agent ▸ revealjs-presenter</div>
+      <div class="u">Reveal.jsで新サービス紹介の資料を作って。最初に観客へ問いかけて、課題 → 解決策 → メリットの順で。</div>
+      <div class="a"><ul>
+        <li><span class="mono">themes/bold.md</span> を読み込みました</li>
+        <li>問いかけから始まる7枚の構成を作りました</li>
+        <li><span class="mono">presentation.html</span> を出力しました</li>
+      </ul></div>
+      <div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div>
+      <h2>やることは、<br>お願いするだけ。</h2>
+      <p class="lead">レイアウトの相談も、ズレの修正も、ファイルの書き出しもいりません。</p>
+      <p class="note" style="margin-top:34px;">※ 実際の依頼と応答のイメージです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6: スキルの中身 ================= -->
+<section>
+  <div class="s6">
+    <div class="head"><h2>見た目が整うのは、決まりごとが入っているから。</h2></div>
+    <div class="tree">
+      <div class="d">revealjs-presenter/</div>
+      <div>├─ <span class="f">SKILL.md</span><span class="c">基本設定と部品</span></div>
+      <div>└─ <span class="d">themes/</span></div>
+      <div>　　├─ <span class="f">bold.md</span><span class="c">少ない言葉で強く</span></div>
+      <div>　　├─ <span class="f">corporate.md</span><span class="c">情報量が多い資料向け</span></div>
+      <div>　　└─ <span class="f">delft.md</span></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><h3>初期設定を固定</h3><p>1920×1080、フェード切り替え。画面サイズが変わっても自動で拡縮します。</p></div>
+      <div class="rule"><h3>テーマごとに「書いていい量」を決める</h3><p>1枚あたりの文字数や、使うスライドの種類までテーマが定めています。</p></div>
+      <div class="rule"><h3>中央寄せは Reveal.js に任せる</h3><p>無理な位置指定をせず、崩れにくい作りを保ちます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7: 便利な点 ================= -->
+<section>
+  <div class="s7">
+    <div class="head"><h2>使ってみて変わること</h2></div>
+    <div class="big">
+      <h3>考えることに、<br>時間を使える。</h3>
+      <p>配置と見た目の作業をAIに預ければ、残るのは「何を伝えるか」だけ。</p>
+    </div>
+    <div class="small">
+      <h3>ファイルはただのテキスト</h3>
+      <p>Gitで変更履歴を追え、どこを直したかが差分で見えます。</p>
+    </div>
+    <div class="small">
+      <h3>ブラウザがあれば発表できる</h3>
+      <p>専用ソフトは不要。HTMLを開く、またはURLを共有するだけです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8: 比較 ================= -->
+<section>
+  <div class="s8">
+    <h2>同じ1本を作るのにかかる時間</h2>
+    <div class="bars">
+      <div class="bl">
+        <div class="who">従来<span>手で配置して整える</span></div>
+        <div class="lane"><div class="fill old">約320分</div></div>
+      </div>
+      <div class="bl">
+        <div class="who">スキル<span>頼んで、確認して直す</span></div>
+        <div class="lane"><div class="fill new">数分</div><div class="after">＋ 内容の確認と手直し</div></div>
+      </div>
+    </div>
+    <div class="diffs">
+      <div><b>崩れ</b>画面に合わせて自動で拡縮するので、会場のPCでも同じ見た目。</div>
+      <div><b>履歴</b>最新版はいつもひとつ。過去の版もGitで戻れる。</div>
+      <div><b>共有</b>ファイルを送るか、URLを渡すだけ。</div>
+    </div>
+    <p class="note" style="margin-top:34px;">※ 所要時間は目安のイメージです。内容により変わります。</p>
+  </div>
+</section>
+
+<!-- ================= 9: 結び ================= -->
+<section>
+  <div class="s9">
+    <div>
+      <h1>資料を整える時間を、<br>伝える準備に。</h1>
+      <p class="lead">まずは手元のメモを渡して、1本作ってもらってください。</p>
+    </div>
+    <div>
+      <div class="try">
+        <div class="l">最初のひとこと</div>
+        <div class="r">この内容で、Reveal.jsのスライドを作って。</div>
+      </div>
+      <div class="keys">F: 全画面 / ESC: 一覧 / S: 発表者ノート</div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  hash:true, center:false, controls:false, progress:false,
+  slideNumber:'c/t',
+  transition:'fade', transitionSpeed:'fast', backgroundTransition:'none',
+  width:1920, height:1080, margin:0, minScale:0.2, maxScale:2.0
+});
+</script>
+</body>
+</html>

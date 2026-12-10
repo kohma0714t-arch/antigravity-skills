@@ -1,0 +1,17 @@
+{
+  "skill_name": "project-secretary",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/seacreter",
+      "expected_output": "project_summary.md がワークスペース直下に作成または更新され、実施した作業、Git履歴、次のステップがビジネスライクなフォーマットで詳細かつ簡潔に記載されていること。チャットでの応答は簡潔な概要であること。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "作業内容を seacreter でまとめてください。",
+      "expected_output": "project_summary.md がワークスペース直下に作成または更新され、実施した作業、Git履歴、次のステップがビジネスライクなフォーマットで詳細かつ簡潔に記載されていること。チャットでの応答は簡潔な概要であること。",
+      "files": []
+    }
+  ]
+}

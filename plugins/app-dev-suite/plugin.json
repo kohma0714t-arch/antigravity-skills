@@ -1,0 +1,10 @@
+{
+  "name": "app-dev-suite",
+  "displayName": "App & Web Dev Suite",
+  "description": "Expo/React Nativeによるモバイルアプリ開発およびフルスタックWebアプリケーション開発の総合プラグイン。",
+  "suggestedPrompts": [
+    "Expoで新しいモバイルアプリのプロジェクトを作成して",
+    "Webアプリの設計からフロントエンド・バックエンドまで実装して"
+  ]
+}
+

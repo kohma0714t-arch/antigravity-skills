@@ -1,0 +1,11 @@
+{
+  "name": "webgame-creator-pack",
+  "displayName": "Web & Indie Game Creator Pack",
+  "description": "X(@stellargent_lab)のベストプラクティスを統合した、企画・バランス設計、Three.jsウェブゲーム、2Dドット絵/ピクセルアート制作のための総合ゲーム開発プラグイン。",
+  "suggestedPrompts": [
+    "新しいWebゲームの企画と数値バランスを計算して進捗ダッシュボードを作成して",
+    "Three.jsで歩き回れる3Dブラウザゲームのプロトタイプを作りたい",
+    "AI生成したドット絵画像をクリーンなピクセルグリッドに修正してスプライトシート化して"
+  ]
+}
+
